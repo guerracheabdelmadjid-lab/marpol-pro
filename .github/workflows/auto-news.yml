@@ -1,0 +1,93 @@
+name: Auto-Fetch MARPOL Updates
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch latest MARPOL & IMO news
+        run: |
+          node -e '
+          const fs = require("fs");
+          const crypto = require("crypto");
+
+          const feeds = [
+            { lang: "en", source: "IMO / MARPOL News", url: "https://news.google.com/rss/search?q=MARPOL+OR+%22IMO+MEPC%22+OR+%22Annex+VI%22+shipping&hl=en-US&gl=US&ceid=US:en" },
+            { lang: "fr", source: "Actualités MARPOL / OMI", url: "https://news.google.com/rss/search?q=MARPOL+OR+%22OMI+MEPC%22+maritime+navire&hl=fr&gl=FR&ceid=FR:fr" },
+            { lang: "en", source: "Safety4Sea", url: "https://safety4sea.com/feed/", filter: true }
+          ];
+
+          const keywords = /marpol|mepc|imo|eca|cii|eexi|sox|nox|ows|sludge|bilge|seemp|annex|sulfur|sulphur|emission|garbage|sewage|psc|bunker/i;
+
+          function decode(str) {
+            return (str || "")
+              .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+              .replace(/<[^>]*>/g, "")
+              .replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#39;/g, "\x27")
+              .replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
+          }
+
+          function extract(block, tag) {
+            const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
+            return m ? decode(m[1]) : "";
+          }
+
+          (async () => {
+            const items = [];
+            for (const f of feeds) {
+              try {
+                const res = await fetch(f.url, { headers: { "User-Agent": "MARPOL-Pro-Updater/1.0" } });
+                if (!res.ok) continue;
+                const xml = await res.text();
+                const blocks = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
+                let count = 0;
+                for (const b of blocks) {
+                  const title = extract(b, "title");
+                  const link = extract(b, "link");
+                  const pubDate = extract(b, "pubDate");
+                  const src = extract(b, "source") || f.source;
+                  if (!title || !link) continue;
+                  if (f.filter && !keywords.test(title)) continue;
+                  const dt = pubDate ? new Date(pubDate).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
+                  const id = crypto.createHash("md5").update(link).digest("hex").slice(0, 12);
+                  items.push({ id, lang: f.lang, title, source: src, date: dt, link });
+                  if (++count >= 12) break;
+                }
+              } catch (e) { console.error("Feed error:", f.url, e.message); }
+            }
+
+            const seen = new Set();
+            const unique = items
+              .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+              .filter(i => { if (seen.has(i.id)) return false; seen.add(i.id); return true; })
+              .slice(0, 30);
+
+            if (unique.length > 0) {
+              const payload = { updatedAt: new Date().toISOString(), items: unique };
+              fs.writeFileSync("updates.json", JSON.stringify(payload, null, 2));
+              console.log("Saved", unique.length, "MARPOL updates.");
+            }
+          })();
+          '
+
+      - name: Commit updates.json if changed
+        run: |
+          git config user.name "MARPOL Pro Bot"
+          git config user.email "bot@marpol-pro.local"
+          git add updates.json
+          git diff --staged --quiet || (git commit -m "chore: update MARPOL news feed" && git push)
