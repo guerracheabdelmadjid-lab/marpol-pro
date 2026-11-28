@@ -1,0 +1,86 @@
+{
+  "updatedAt": "2026-11-28T12:00:00Z",
+  "items": [
+    {
+      "id": "init-mepc84-neatl",
+      "lang": "fr",
+      "title": "MEPC 84 : Adoption de la zone ECA Atlantique Nord-Est (SOx 0,10% dès sept. 2028)",
+      "source": "IMO / MEPC.407(84)",
+      "date": "2026-04-24",
+      "summary": "Entrée en vigueur le 1er sept. 2027 ; plafond 0,10% soufre au 1er sept. 2028 et NOx Tier III (exclut Madère, Açores, Canaries).",
+      "link": "https://www.imo.org"
+    },
+    {
+      "id": "init-mepc84-neatl-en",
+      "lang": "en",
+      "title": "MEPC 84 Adopts North-East Atlantic ECA (0.10% SOx cap from Sep 2028)",
+      "source": "IMO / MEPC.407(84)",
+      "date": "2026-04-24",
+      "summary": "Enters into force 1 Sep 2027; 0.10% sulphur limit active 1 Sep 2028 alongside NOx Tier III controls.",
+      "link": "https://www.imo.org"
+    },
+    {
+      "id": "init-nox-2026",
+      "lang": "fr",
+      "title": "Code NOx (MEPC.398(83)) : Recertification après modification substantielle en vigueur",
+      "source": "IMO / Annexe VI",
+      "date": "2026-09-01",
+      "summary": "Applicable depuis le 1er septembre 2026 : procédure clarifiée et essai à 85% de charge autorisé pour la recertification Tier.",
+      "link": "https://www.imo.org"
+    },
+    {
+      "id": "init-nox-2026-en",
+      "lang": "en",
+      "title": "NOx Technical Code (MEPC.398(83)) Amendments Enter Into Force",
+      "source": "IMO / Annex VI",
+      "date": "2026-09-01",
+      "summary": "Effective 1 Sep 2026: updated certification rules for substantial engine modification / Tier upgrade (85% load testing allowed).",
+      "link": "https://www.imo.org"
+    },
+    {
+      "id": "init-arctic-eca",
+      "lang": "fr",
+      "title": "Zones ECA Arctique Canadien & Mer de Norvège : entrée en vigueur (0,10% SOx le 1er mars 2027)",
+      "source": "IMO / MEPC.392(82)",
+      "date": "2026-03-01",
+      "summary": "Période transitoire de 12 mois avant l'application stricte du plafond 0,10% m/m en soufre le 1er mars 2027.",
+      "link": "https://www.imo.org"
+    },
+    {
+      "id": "init-arctic-eca-en",
+      "lang": "en",
+      "title": "Canadian Arctic & Norwegian Sea ECAs Enter Into Force (0.10% SOx on 1 Mar 2027)",
+      "source": "IMO / MEPC.392(82)",
+      "date": "2026-03-01",
+      "summary": "12-month grace period before mandatory 0.10% sulphur fuel compliance begins on 1 March 2027.",
+      "link": "https://www.imo.org"
+    },
+    {
+      "id": "init-containers-2026",
+      "lang": "fr",
+      "title": "Protocole I MARPOL : Signalement obligatoire des conteneurs perdus en mer",
+      "source": "IMO / Protocole I",
+      "date": "2026-01-01",
+      "summary": "Depuis le 1er janvier 2026, tout navire doit déclarer sans délai toute perte ou observation de conteneurs à la dérive.",
+      "link": "https://www.imo.org"
+    },
+    {
+      "id": "init-med-eca",
+      "lang": "fr",
+      "title": "Med ECA : Plafond soufre 0,10% m/m actif en Mer Méditerranée",
+      "source": "IMO / MEPC.361(79)",
+      "date": "2025-05-01",
+      "summary": "Changement de combustible vers LSMGO ≤ 0,10% (ou EGCS) + BDN Flashpoint et journal de basculement obligatoires.",
+      "link": "https://www.imo.org"
+    },
+    {
+      "id": "init-med-eca-en",
+      "lang": "en",
+      "title": "Mediterranean Sea ECA: 0.10% m/m Sulphur Limit Active",
+      "source": "IMO / MEPC.361(79)",
+      "date": "2025-05-01",
+      "summary": "Strict 0.10% sulphur fuel (or approved scrubber) required across the entire Mediterranean Sea with changeover logs.",
+      "link": "https://www.imo.org"
+    }
+  ]
+}

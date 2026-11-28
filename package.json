@@ -1,0 +1,12 @@
+{
+  "name": "marpol-pro",
+  "version": "2.1.0",
+  "description": "MARPOL PRO (MADJID) Offline Reference App (FR/EN + Auto-Sync)",
+  "dependencies": {
+    "@capacitor/core": "6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.1.2",
+    "@capacitor/android": "6.1.2"
+  }
+}
