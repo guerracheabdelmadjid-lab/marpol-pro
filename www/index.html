@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>MARPOL PRO (MADJID)</title>
+<style>
+  :root {
+    --navy: #0b2545;
+    --blue: #134074;
+    --accent: #0077b6;
+    --cyan: #00b4d8;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-top: calc(116px + env(safe-area-inset-top));
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+    line-height: 1.45;
+    font-size: 14px;
+  }
+
+  /* Splash Screen */
+  #splashScreen {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(155deg, #071930, #0b2545 55%, #134074);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; text-align: center; padding: 20px;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+  #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .sp-photo-wrap {
+    width: 100%; max-width: 360px; border-radius: 16px; overflow: hidden;
+    border: 2px solid rgba(0,180,216,0.7); box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    margin-bottom: 22px; background: #0f2d52;
+  }
+  .sp-photo-wrap img { width: 100%; height: auto; display: block; object-fit: cover; }
+  .sp-title { font-size: 27px; font-weight: 900; letter-spacing: 2px; }
+  .sp-name {
+    margin-top: 8px; font-size: 15px; font-weight: 800; letter-spacing: 3px;
+    color: #90e0ef; background: rgba(0,180,216,0.16);
+    border: 1px solid rgba(144,224,239,0.45); padding: 5px 18px; border-radius: 20px;
+  }
+  .sp-sub { margin-top: 12px; font-size: 12px; color: #cbd5e1; letter-spacing: 0.5px; }
+  .sp-bar {
+    width: 160px; height: 4px; background: rgba(255,255,255,0.16);
+    border-radius: 4px; overflow: hidden; margin-top: 22px;
+  }
+  .sp-fill {
+    height: 100%; width: 0%; background: #00b4d8; border-radius: 4px;
+    animation: spLoad 1.7s ease-out forwards;
+  }
+  @keyframes spLoad { to { width: 100%; } }
+
+  /* Header */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff;
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .brand { display: flex; align-items: center; gap: 8px; min-width: 0; cursor: pointer; }
+  .brand-icon {
+    width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+    background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center;
+  }
+  .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; }
+  .brand small { display: block; font-size: 10.5px; color: #90e0ef; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+  /* Update / Sync Icon Button */
+  .sync-btn {
+    position: relative; width: 36px; height: 34px; border-radius: 18px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35);
+    color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .sync-btn:active { background: rgba(255,255,255,0.28); transform: scale(0.96); }
+  .sync-btn.spinning svg { animation: spin 1s linear infinite; }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+  .net-dot {
+    position: absolute; bottom: 2px; left: 2px; width: 8px; height: 8px;
+    border-radius: 50%; border: 1.5px solid var(--navy); background: #94a3b8;
+  }
+  .net-dot.online { background: #22c55e; }
+  .upd-badge {
+    position: absolute; top: -5px; right: -4px; min-width: 18px; height: 18px;
+    padding: 0 4px; border-radius: 9px; background: #ef4444; color: #fff;
+    font-size: 10px; font-weight: 800; display: none; align-items: center; justify-content: center;
+    border: 1.5px solid var(--navy);
+  }
+  .upd-badge.show { display: flex; }
+
+  /* Language Toggle Icon Button */
+  .lang-btn {
+    display: flex; align-items: center; gap: 5px; height: 34px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35);
+    color: #fff; padding: 0 9px; border-radius: 18px;
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .lang-btn:active { background: rgba(255,255,255,0.28); transform: scale(0.97); }
+  .lang-pill { display: inline-flex; gap: 3px; align-items: center; }
+  .lang-pill span { opacity: 0.55; padding: 1px 4px; border-radius: 4px; }
+  .lang-pill span.active { opacity: 1; background: var(--cyan); color: var(--navy); }
+
+  /* Search */
+  .search-wrap { position: relative; }
+  .search-wrap input {
+    width: 100%; padding: 9px 34px 9px 34px; border-radius: 10px;
+    border: none; background: rgba(255,255,255,0.95); color: var(--text);
+    font-size: 14px; outline: none;
+  }
+  .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .clear-btn {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: #cbd5e1; border: none; color: #334155; width: 20px; height: 20px;
+    border-radius: 50%; font-size: 12px; font-weight: 700; cursor: pointer; display: none;
+  }
+
+  /* Home Page Hero */
+  .home-hero {
+    border-radius: 16px; overflow: hidden; background: var(--navy);
+    box-shadow: 0 6px 20px rgba(11,37,69,0.2); margin-bottom: 14px;
+    border: 1px solid rgba(11,37,69,0.12);
+  }
+  .hero-img-box { position: relative; width: 100%; background: #0f2d52; }
+  .hero-img-box img { width: 100%; height: auto; display: block; object-fit: cover; }
+  .hero-grad {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(11,37,69,0.9) 0%, rgba(11,37,69,0.2) 38%, transparent 70%);
+  }
+  .hero-pill {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(11,37,69,0.78); backdrop-filter: blur(4px);
+    color: #90e0ef; font-size: 11px; font-weight: 800; letter-spacing: 0.8px;
+    padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(144,224,239,0.4);
+  }
+  .hero-caption {
+    padding: 12px 15px 15px; color: #fff;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+  }
+  .hero-caption h2 { font-size: 20px; font-weight: 900; letter-spacing: 0.8px; }
+  .hero-caption h2 span { color: var(--cyan); font-size: 15px; font-weight: 800; }
+  .hero-caption p { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+
+  /* Home Dashboard Grid */
+  .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .dash-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 12px; cursor: pointer; text-align: left;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.05); transition: transform 0.12s;
+  }
+  .dash-card:active { transform: scale(0.97); background: #f8fafc; }
+  .dash-ico {
+    width: 38px; height: 38px; border-radius: 10px; display: flex;
+    align-items: center; justify-content: center; margin-bottom: 8px; color: #fff;
+  }
+  .di-1 { background: #134074; } .di-2 { background: #0077b6; }
+  .di-3 { background: #15803d; } .di-4 { background: #b45309; }
+  .dash-card h3 { font-size: 14px; font-weight: 800; color: var(--navy); }
+  .dash-card p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .dash-live-btn {
+    width: 100%; background: #fff; border: 1px solid #bae6fd; border-radius: 13px;
+    padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; box-shadow: 0 2px 5px rgba(0,119,182,0.08);
+  }
+  .dash-live-btn:active { background: #f0f9ff; }
+  .dash-live-left { display: flex; align-items: center; gap: 10px; text-align: left; }
+  .dash-live-left b { display: block; font-size: 13.5px; color: var(--navy); }
+  .dash-live-left small { font-size: 11.5px; color: var(--muted); }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed; top: calc(118px + env(safe-area-inset-top)); left: 12px; right: 12px; z-index: 250;
+    background: #0f172a; color: #fff; padding: 11px 14px; border-radius: 11px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.28); display: none; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 13px; font-weight: 600; border-left: 4px solid var(--cyan);
+  }
+  .toast.show { display: flex; }
+  .toast button { background: var(--cyan); color: var(--navy); border: none; padding: 5px 10px; border-radius: 7px; font-weight: 800; font-size: 12px; cursor: pointer; }
+
+  /* Updates Modal Drawer */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 300; background: rgba(15,23,42,0.58);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-sheet {
+    background: var(--bg); width: 100%; max-width: 720px; height: 86vh;
+    border-radius: 18px 18px 0 0; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.25);
+  }
+  .modal-head {
+    background: var(--navy); color: #fff; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-head h2 { font-size: 16px; font-weight: 800; }
+  .modal-close {
+    background: rgba(255,255,255,0.16); color: #fff; border: none;
+    width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer;
+  }
+  .modal-bar {
+    background: #fff; padding: 10px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .status-pill { font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .dot-sm { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+  .dot-sm.on { background: #22c55e; }
+  .modal-body { flex: 1; overflow-y: auto; padding: 12px 14px 24px; }
+  .news-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 13px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .news-card.unread { border-left: 4px solid var(--accent); background: #f8fbff; }
+  .news-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+  .news-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .news-link { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; margin-top: 2px; }
+  .btn-sync-now {
+    background: var(--accent); color: #fff; border: none; padding: 7px 12px;
+    border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn-sync-now:disabled { opacity: 0.6; }
+
+  /* Main Container */
+  main { padding: 12px; max-width: 820px; margin: 0 auto; }
+  .section-title {
+    font-size: 13px; font-weight: 800; text-transform: uppercase;
+    color: var(--blue); letter-spacing: 0.5px; margin: 14px 0 8px 2px;
+  }
+
+  /* Accordion Cards */
+  .card {
+    background: var(--card); border-radius: 12px; margin-bottom: 10px;
+    border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    overflow: hidden;
+  }
+  .card-head {
+    padding: 13px 14px; display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; user-select: none; gap: 10px;
+  }
+  .card-head-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+  .badge {
+    min-width: 44px; text-align: center; padding: 4px 7px; border-radius: 7px;
+    font-size: 11px; font-weight: 800; color: #fff; background: var(--blue);
+  }
+  .b-p { background: #475569; } .b-1 { background: #1e293b; } .b-2 { background: #7c3aed; }
+  .b-3 { background: #d97706; } .b-4 { background: #0284c7; } .b-5 { background: #15803d; }
+  .b-6 { background: #b91c1c; }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .card-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .chev { font-size: 16px; color: var(--muted); transition: transform 0.2s; }
+  .card.open .chev { transform: rotate(180deg); }
+  .card-body { display: none; padding: 0 14px 14px; border-top: 1px solid var(--border); }
+  .card.open .card-body { display: block; }
+
+  .card-body h4 { font-size: 13.5px; color: var(--accent); margin: 12px 0 5px; font-weight: 700; }
+  .card-body ul { padding-left: 18px; margin-bottom: 6px; }
+  .card-body li { margin-bottom: 5px; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px;
+    border-radius: 5px; margin-right: 4px;
+  }
+  .t-live { background: var(--ok-bg); color: var(--ok); }
+  .t-new { background: var(--warn-bg); color: var(--warn); }
+  .t-ban { background: var(--danger-bg); color: var(--danger); }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; margin: 8px 0; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
+  th { background: #e2e8f0; color: var(--navy); text-align: left; padding: 7px 8px; font-weight: 700; }
+  td { padding: 7px 8px; border-top: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* ORB Examples */
+  .orb-box {
+    background: #0f172a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; padding: 10px; border-radius: 8px; margin-top: 6px; white-space: pre-wrap;
+  }
+  .copy-btn {
+    margin-top: 7px; background: #e2e8f0; border: none; color: var(--navy);
+    padding: 5px 11px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:active { background: #cbd5e1; }
+
+  /* PSC Checklist */
+  .psc-bar-card { background: var(--card); padding: 13px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
+  .psc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .progress-track { height: 10px; background: #e2e8f0; border-radius: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--ok); width: 0%; transition: width 0.25s; }
+  .btn-sm {
+    background: #e2e8f0; border: none; color: var(--navy); padding: 5px 10px;
+    border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .chk-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+    border-top: 1px solid var(--border); cursor: pointer;
+  }
+  .chk-item:first-child { border-top: none; }
+  .chk-item input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--ok); flex-shrink: 0; }
+  .chk-item.done span { text-decoration: line-through; color: var(--muted); }
+
+  /* Tools / Forms */
+  .form-card { background: var(--card); padding: 14px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+    font-size: 14px; background: #fff; color: var(--text);
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-primary {
+    width: 100%; padding: 11px; border: none; border-radius: 9px;
+    background: var(--blue); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .result-box { margin-top: 10px; padding: 11px; border-radius: 9px; font-size: 13.5px; font-weight: 600; }
+  .res-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+  .res-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fcd34d; }
+  .res-ban { background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
+  .res-info { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+
+  /* Bottom Nav (5 tabs) */
+  nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: #fff; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+  }
+  .nav-btn {
+    background: none; border: none; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 4px 0;
+  }
+  .nav-btn.active { color: var(--accent); font-weight: 800; }
+  .nav-btn svg { width: 20px; height: 20px; }
+  .empty-msg { text-align: center; padding: 28px 12px; color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- Welcome Splash Screen with MV TITTERI Photo -->
+<div id="splashScreen">
+  <div class="sp-photo-wrap" id="spPhotoWrap">
+    <img src="home-banner.jpg" alt="MV TITTERI" onerror="document.getElementById('spPhotoWrap').style.display='none'">
+  </div>
+  <div class="sp-title">MARPOL PRO</div>
+  <div class="sp-name">(MADJID)</div>
+  <div class="sp-sub">MV TITTERI • Convention MARPOL 73/78</div>
+  <div class="sp-bar"><div class="sp-fill"></div></div>
+</div>
+
+<header>
+  <div class="top-row">
+    <div class="brand" onclick="setTab('home')">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#90e0ef" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+          <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/>
+          <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/>
+          <path d="M12 10v4"/><path d="M12 2v3"/>
+        </svg>
+      </div>
+      <div>
+        <h1>MARPOL Pro</h1>
+        <small id="subTitle">73/78 • Offline + Sync Live</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <!-- Auto-Update / Live MARPOL News Icon -->
+      <button class="sync-btn" id="syncBtn" onclick="openUpdatesModal()" aria-label="MARPOL Updates">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="net-dot" id="netDot"></span>
+        <span class="upd-badge" id="updBadge">0</span>
+      </button>
+
+      <!-- Language Icon Selector: Français / English -->
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()" aria-label="Change Language">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span class="lang-pill">
+          <span id="l-fr" class="active">FR</span>
+          <span id="l-en">EN</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" id="searchInput" oninput="onSearch()" placeholder="Rechercher : 15 ppm, Med ECA, Code C, CII...">
+    <button class="clear-btn" id="clearSearch" onclick="clearSearch()">×</button>
+  </div>
+</header>
+
+<!-- Live Auto-Sync Toast Banner -->
+<div class="toast" id="toastBox">
+  <span id="toastText"></span>
+  <button id="toastOpenBtn" onclick="openUpdatesModal()">Voir</button>
+</div>
+
+<!-- Updates & Live News Drawer -->
+<div class="modal-bg" id="updatesModal" onclick="if(event.target===this) closeUpdatesModal()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h2 id="modTitle">Mises à jour MARPOL Live</h2>
+      <button class="modal-close" onclick="closeUpdatesModal()">×</button>
+    </div>
+    <div class="modal-bar">
+      <div>
+        <div class="status-pill"><span class="dot-sm" id="modNetDot"></span><span id="modNetText">Hors ligne</span></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px" id="modLastSync">—</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn-sm" id="btnMarkRead" onclick="markAllRead()">Tout lire</button>
+        <button class="btn-sync-now" id="btnSyncNow" onclick="syncUpdates(false)">Synchroniser</button>
+      </div>
+    </div>
+    <div class="modal-body" id="updatesList"></div>
+  </div>
+</div>
+
+<main id="app"></main>
+
+<nav>
+  <button class="nav-btn active" id="tab-home" onclick="setTab('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span id="nav-home">Accueil</span>
+  </button>
+  <button class="nav-btn" id="tab-annexes" onclick="setTab('annexes')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span id="nav-annexes">Annexes</span>
+  </button>
+  <button class="nav-btn" id="tab-orb" onclick="setTab('orb')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <span id="nav-orb">ORB</span>
+  </button>
+  <button class="nav-btn" id="tab-psc" onclick="setTab('psc')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span id="nav-psc">PSC</span>
+  </button>
+  <button class="nav-btn" id="tab-tools" onclick="setTab('tools')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+    <span id="nav-tools">Outils</span>
+  </button>
+</nav>
+
+<script>
+const GITHUB_REPO = "__GITHUB_REPO__";
+const HOME_IMG = "home-banner.jpg";
+const DEFAULT_UPDATES = [{"id": "init-mepc84-neatl", "lang": "fr", "title": "MEPC 84 : Adoption de la zone ECA Atlantique Nord-Est (SOx 0,10% dès sept. 2028)", "source": "IMO / MEPC.407(84)", "date": "2026-04-24", "summary": "Entrée en vigueur le 1er sept. 2027 ; plafond 0,10% soufre au 1er sept. 2028 et NOx Tier III (exclut Madère, Açores, Canaries).", "link": "https://www.imo.org"}, {"id": "init-mepc84-neatl-en", "lang": "en", "title": "MEPC 84 Adopts North-East Atlantic ECA (0.10% SOx cap from Sep 2028)", "source": "IMO / MEPC.407(84)", "date": "2026-04-24", "summary": "Enters into force 1 Sep 2027; 0.10% sulphur limit active 1 Sep 2028 alongside NOx Tier III controls.", "link": "https://www.imo.org"}, {"id": "init-nox-2026", "lang": "fr", "title": "Code NOx (MEPC.398(83)) : Recertification après modification substantielle en vigueur", "source": "IMO / Annexe VI", "date": "2026-09-01", "summary": "Applicable depuis le 1er septembre 2026 : procédure clarifiée et essai à 85% de charge autorisé pour la recertification Tier.", "link": "https://www.imo.org"}, {"id": "init-nox-2026-en", "lang": "en", "title": "NOx Technical Code (MEPC.398(83)) Amendments Enter Into Force", "source": "IMO / Annex VI", "date": "2026-09-01", "summary": "Effective 1 Sep 2026: updated certification rules for substantial engine modification / Tier upgrade (85% load testing allowed).", "link": "https://www.imo.org"}, {"id": "init-arctic-eca", "lang": "fr", "title": "Zones ECA Arctique Canadien & Mer de Norvège : entrée en vigueur (0,10% SOx le 1er mars 2027)", "source": "IMO / MEPC.392(82)", "date": "2026-03-01", "summary": "Période transitoire de 12 mois avant l'application stricte du plafond 0,10% m/m en soufre le 1er mars 2027.", "link": "https://www.imo.org"}, {"id": "init-arctic-eca-en", "lang": "en", "title": "Canadian Arctic & Norwegian Sea ECAs Enter Into Force (0.10% SOx on 1 Mar 2027)", "source": "IMO / MEPC.392(82)", "date": "2026-03-01", "summary": "12-month grace period before mandatory 0.10% sulphur fuel compliance begins on 1 March 2027.", "link": "https://www.imo.org"}, {"id": "init-containers-2026", "lang": "fr", "title": "Protocole I MARPOL : Signalement obligatoire des conteneurs perdus en mer", "source": "IMO / Protocole I", "date": "2026-01-01", "summary": "Depuis le 1er janvier 2026, tout navire doit déclarer sans délai toute perte ou observation de conteneurs à la dérive.", "link": "https://www.imo.org"}, {"id": "init-med-eca", "lang": "fr", "title": "Med ECA : Plafond soufre 0,10% m/m actif en Mer Méditerranée", "source": "IMO / MEPC.361(79)", "date": "2025-05-01", "summary": "Changement de combustible vers LSMGO ≤ 0,10% (ou EGCS) + BDN Flashpoint et journal de basculement obligatoires.", "link": "https://www.imo.org"}, {"id": "init-med-eca-en", "lang": "en", "title": "Mediterranean Sea ECA: 0.10% m/m Sulphur Limit Active", "source": "IMO / MEPC.361(79)", "date": "2025-05-01", "summary": "Strict 0.10% sulphur fuel (or approved scrubber) required across the entire Mediterranean Sea with changeover logs.", "link": "https://www.imo.org"}];
+
+const DB = {
+  fr: {
+    subTitle: "73/78 • Offline + Sync Live",
+    searchPh: "Rechercher : 15 ppm, Med ECA, Code C, CII, Red Sea...",
+    nav: { home: "Accueil", annexes: "Annexes", orb: "ORB", psc: "PSC", tools: "Outils" },
+    noRes: "Aucun résultat trouvé pour cette recherche.",
+    copyBtn: "Copier le modèle",
+    copiedMsg: "✔ Modèle copié !",
+    home: {
+      heroSub: "Guide Chef Mécanicien • MARPOL 73/78 (2026–2030)",
+      quickTitle: "Accès Rapide Machine",
+      c1t: "Annexes I – VI", c1s: "Règles, Med ECA, CII & 2026",
+      c2t: "ORB & Certificats", c2s: "Codes A–I, modèles & durées",
+      c3t: "Checklist PSC", c3s: (pct) => `Préparation Machine : ${pct}%`,
+      c4t: "Outils & Calculs", c4s: "Rejets en mer & Changeover",
+      liveT: "Actualités & Mises à jour MARPOL",
+      liveS: (n) => n > 0 ? `${n} nouvelle(s) info(s) disponible(s)` : "Synchronisation automatique dès connexion"
+    },
+    upd: {
+      title: "Mises à jour MARPOL & OMI",
+      online: "En ligne — Sync auto activée",
+      offline: "Hors ligne (lecture cache local)",
+      lastSync: "Dernière synchro :",
+      never: "Base intégrée (2026)",
+      syncBtn: "Synchroniser",
+      syncing: "Vérification...",
+      markRead: "Tout lire",
+      readMore: "Ouvrir l'article complet →",
+      newTag: "NOUVEAU",
+      toastNew: (n) => `🔔 ${n} nouvelle(s) info(s) MARPOL reçue(s) !`,
+      toastOk: "✔ Base MARPOL à jour.",
+      toastOff: "Mode hors ligne : connectez-vous pour actualiser.",
+      toastBtn: "Voir",
+      empty: "Aucune mise à jour téléchargée. Connectez-vous à Internet et cliquez sur Synchroniser."
+    },
+    annexesTitle: "Convention MARPOL 73/78 & Amendements (2025–2030)",
+    annexes: [
+      {
+        id: "proto", badge: "PRO", cls: "b-p",
+        title: "Articles, Protocoles I & II et ERB",
+        sub: "Signalement d'incidents, perte de conteneurs 2026 & registres électroniques",
+        html: `
+          <h4>Cadre général</h4>
+          <ul>
+            <li><b>Objectif :</b> Prévenir la pollution marine d'origine opérationnelle et accidentelle par les navires.</li>
+            <li><b>Protocole I (Signalement) :</b> Notification immédiate par le Capitaine de tout rejet ou risque de rejet de substances nuisibles.</li>
+            <li><span class="tag t-live">LIVE 1 JAN 2026</span> <b>Perte de conteneurs :</b> Amendement au Protocole I rendant obligatoire le signalement immédiat de toute perte de conteneurs en mer (Loss of Freight Containers).</li>
+            <li><b>Protocole II :</b> Procédure d'arbitrage entre États parties.</li>
+          </ul>
+          <h4>Registres Électroniques (ERB)</h4>
+          <ul>
+            <li>Autorisés comme alternative aux registres papier (ORB, CRB, GRB, registres Annexe VI) à condition de détenir à bord une <b>Déclaration écrite de l'Administration du Pavillon (Flag State Declaration)</b>.</li>
+          </ul>`
+      },
+      {
+        id: "ann1", badge: "ANN I", cls: "b-1",
+        title: "Annexe I — Hydrocarbures (Oil)",
+        sub: "OWS 15 ppm, Zones Spéciales (Mer Rouge 2025), Arctique HFO, MEPC 84",
+        html: `
+          <h4>Eaux de cale Machine (Navires ≥ 400 GT)</h4>
+          <ul>
+            <li>Navire faisant route (<b>En route</b>).</li>
+            <li>Traitement via séparateur homologué (<b>OWS</b>) garantissant <b>≤ 15 ppm</b> sans dilution.</li>
+            <li><b>En Zone Spéciale :</b> Alarme 15 ppm + <b>arrêt automatique (Automatic Stopping Device — Reg. 14.7)</b> obligatoires.</li>
+            <li>Pétroliers : eaux hors chambre des pompes cargaison et non mélangées à des résidus de cargaison.</li>
+          </ul>
+          <h4>Zone Cargaison Pétroliers (Reg. 34)</h4>
+          <ul>
+            <li><b>Hors Zone Spéciale :</b> Distance &gt; 50 NM, en route, taux instantané ≤ 30 L/NM, volume total ≤ 1/30 000 de la cargaison, système <b>ODME</b> actif.</li>
+            <li><b>En Zone Spéciale :</b> <span class="tag t-ban">INTERDIT</span> Tout rejet est strictement prohibé.</li>
+          </ul>
+          <h4>Zones Spéciales — Annexe I</h4>
+          <ul>
+            <li>Méditerranée, Baltique, Mer Noire, Golfe, Antarctique, Eaux NO Europe, Zone d'Oman (Mer d'Arabie), Eaux Sud-Africaines méridionales.</li>
+            <li><span class="tag t-live">LIVE 1 JAN 2025</span> <b>Mer Rouge & Golfe d'Aden</b> effectifs en tant que Zones Spéciales (MEPC.381(80)).</li>
+          </ul>
+          <h4>Arctique & Nouveautés 2026</h4>
+          <ul>
+            <li><span class="tag t-live">LIVE 1 JUIL 2024</span> <b>Interdiction HFO Arctique (Reg. 43A — MEPC.329(76)) :</b> Usage et transport de fuel lourd interdits en Arctique (dérogations limitées jusqu'en 2029 pour certains navires à double coque ou dérogation Pavillon).</li>
+            <li><span class="tag t-new">MEPC 84 (2026)</span> Projet de <b>Reg. 12B</b> autorisant le traitement des eaux de cale huileuses par <b>évaporation forcée (Forced Evaporation)</b>.</li>
+          </ul>`
+      },
+      {
+        id: "ann2", badge: "ANN II", cls: "b-2",
+        title: "Annexe II — Substances Liquides Nocives (NLS)",
+        sub: "Chimiquiers : Catégories X, Y, Z, OS & Prélavage (Prewash)",
+        html: `
+          <h4>Classification des produits en vrac</h4>
+          <ul>
+            <li><b>Catégorie X (Risque majeur) :</b> Rejet interdit. <b>Prélavage obligatoire (Mandatory Prewash)</b> vers installation portuaire jusqu'à concentration ≤ 0,1%.</li>
+            <li><b>Catégorie Y (Risque moyen) :</b> Rejet strictement limité (&gt; 12 NM, profondeur ≥ 25 m, vitesse ≥ 7 nœuds, sous la flottaison). Prewash obligatoire pour substances très visqueuses ou solidifiantes.</li>
+            <li><b>Catégorie Z (Risque mineur) :</b> &gt; 12 NM, profondeur ≥ 25 m, vitesse ≥ 7 nœuds.</li>
+            <li><b>OS (Other Substances) :</b> Non soumises aux restrictions de rejet Annexe II.</li>
+          </ul>
+          <h4>Zone Spéciale & Documents</h4>
+          <ul>
+            <li><b>Zone Spéciale :</b> Antarctique (tout rejet interdit).</li>
+            <li><b>Documents requis :</b> Certificat NLS / IBC CoF, Manuel P&A, <b>Cargo Record Book (CRB)</b>, plan <b>SMPEP</b> (≥ 150 GT).</li>
+          </ul>`
+      },
+      {
+        id: "ann3", badge: "ANN III", cls: "b-3",
+        title: "Annexe III — Substances Nuisibles en Colis",
+        sub: "Code IMDG, Polluants Marins, Granulés Plastiques & Amdt 43-26",
+        html: `
+          <ul>
+            <li>Couvre les marchandises classées <b>Marine Pollutants</b> en colis/conteneurs (en lien avec le Code IMDG).</li>
+            <li>Exigences : emballage homologué, marquage <b>Marine Pollutant</b> (symbole poisson & arbre), arrimage sûr, limites de quantité, <b>Manifeste DG / Plan d'arrimage</b>.</li>
+            <li><span class="tag t-new">MEPC.1/Circ.909</span> Recommandations spécifiques pour le transport de <b>granulés plastiques (Plastic Pellets)</b> en conteneurs.</li>
+            <li><span class="tag t-new">2027/2028</span> <b>Code IMDG Amdt 43-26 (MSC.587(111)) :</b> application volontaire dès le <b>1er janv. 2027</b>, obligatoire le <b>1er janv. 2028</b>.</li>
+          </ul>`
+      },
+      {
+        id: "ann4", badge: "ANN IV", cls: "b-4",
+        title: "Annexe IV — Eaux Usées (Sewage)",
+        sub: "STP homologuée, 3 NM / 12 NM, Mer Baltique & BWM.2/Circ.82",
+        html: `
+          <h4>Application : Navires ≥ 400 GT ou &lt; 400 GT avec &gt; 15 personnes</h4>
+          <ul>
+            <li><b>Station STP homologuée :</b> Rejet autorisé partout (sans matières solides flottantes ni décoloration de l'eau).</li>
+            <li><b>Eaux broyées et désinfectées :</b> Distance <b>&gt; 3 NM</b> de la terre la plus proche.</li>
+            <li><b>Eaux non traitées (Holding Tank) :</b> Distance <b>&gt; 12 NM</b>, en route à vitesse <b>≥ 4 nœuds</b>, à un débit modéré approuvé.</li>
+          </ul>
+          <h4>Zone Spéciale & Procédure Portuaire</h4>
+          <ul>
+            <li><b>Mer Baltique :</b> Zone spéciale pour <b>navires à passagers</b> (rejet interdit sauf port ou STP éliminant azote et phosphore — MEPC.227(64)).</li>
+            <li><span class="tag t-new">BWM.2/Circ.82</span> Encadre le stockage temporaire d'eaux usées traitées / eaux grises dans les ballasts en cas exceptionnel dans les ports interdisant tout rejet et sans réception à quai.</li>
+          </ul>`
+      },
+      {
+        id: "ann5", badge: "ANN V", cls: "b-5",
+        title: "Annexe V — Ordures (Garbage)",
+        sub: "Catégories A–K, Mer Rouge 2025, GRB ≥ 100 GT (2024)",
+        html: `
+          <h4>Règle d'or & Mises à jour</h4>
+          <ul>
+            <li><span class="tag t-ban">INTERDIT PARTOUT</span> <b>Plastiques</b> sous toutes formes, cendres d'incinérateur, huile de cuisson, déchets domestiques, opérationnels, e-waste et engins de pêche.</li>
+            <li><span class="tag t-live">LIVE 1 MAI 2024</span> Seuil du <b>Garbage Record Book (GRB)</b> abaissé à <b>≥ 100 GT</b> (MEPC.360(79)), conservation <b>2 ans</b>.</li>
+            <li><span class="tag t-live">LIVE 1 JAN 2025</span> <b>Mer Rouge</b> entrée en vigueur comme Zone Spéciale Annexe V (MEPC.382(80)).</li>
+            <li><b>Plan d'action 2025 (MEPC.404(83)) :</b> Réduction des déchets plastiques marins.</li>
+          </ul>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Cat.</th><th>Type</th><th>Hors Zone Spéciale</th><th>En Zone Spéciale</th></tr></thead>
+            <tbody>
+              <tr><td><b>A</b></td><td>Plastiques</td><td>Interdit</td><td>Interdit</td></tr>
+              <tr><td><b>B</b></td><td>Déchets alimentaires</td><td>Broyés ≤25mm : ≥3 NM<br>Non broyés : ≥12 NM (En route)</td><td>≥12 NM, broyés ≤25mm, non contaminés (En route)</td></tr>
+              <tr><td><b>C</b></td><td>Domestiques</td><td>Interdit</td><td>Interdit</td></tr>
+              <tr><td><b>D</b></td><td>Huile de cuisson</td><td>Interdit</td><td>Interdit</td></tr>
+              <tr><td><b>E</b></td><td>Cendres incinérateur</td><td>Interdit</td><td>Interdit</td></tr>
+              <tr><td><b>F</b></td><td>Opérationnels</td><td>Interdit (sauf agents lavage Non-HME)</td><td>Interdit (sauf agents lavage Non-HME)</td></tr>
+              <tr><td><b>G</b></td><td>Carcasses animales</td><td>Le plus loin possible (rec. &gt;100 NM)</td><td>Interdit</td></tr>
+              <tr><td><b>H</b></td><td>Engins de pêche</td><td>Interdit</td><td>Interdit</td></tr>
+              <tr><td><b>I</b></td><td>E-waste</td><td>Interdit</td><td>Interdit</td></tr>
+              <tr><td><b>J</b></td><td>Résidus cargaison Non-HME</td><td>≥12 NM (En route)</td><td>Interdit (sauf lavage cales : ports départ/arrivée en SA + pas de réception + ≥12 NM)</td></tr>
+              <tr><td><b>K</b></td><td>Résidus cargaison HME</td><td>Interdit</td><td>Interdit</td></tr>
+            </tbody>
+          </table></div>
+          <p style="font-size:12px;color:var(--muted)"><b>Zones Spéciales Ann. V :</b> Méditerranée, Baltique, Mer Noire, Mer Rouge (2025), Golfe, Mer du Nord, Antarctique, Grande Caraïbe.</p>`
+      },
+      {
+        id: "ann6", badge: "ANN VI", cls: "b-6",
+        title: "Annexe VI — Pollution Air, ECA, NOx & CII",
+        sub: "Med ECA 0.10%, NE Atlantic 2027/28, NOx 2026, CII 2023–2030",
+        html: `
+          <h4>1. Soufre (SOx) & Zones ECA (Mises à jour 2025–2028)</h4>
+          <ul>
+            <li><b>Limite mondiale :</b> <b>≤ 0,50% m/m</b> (interdiction de transport &gt; 0,50% sans Scrubber/EGCS).</li>
+            <li><b>Limite en SOx ECA :</b> <b>≤ 0,10% m/m</b> (ou EGCS homologué).</li>
+          </ul>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Zone ECA</th><th>Polluants</th><th>Statut & Dates</th></tr></thead>
+            <tbody>
+              <tr><td><b>Baltique / Mer du Nord / Amérique du Nord / Caraïbes US</b></td><td>SOx + NOx Tier III</td><td><span class="tag t-live">LIVE</span> En vigueur</td></tr>
+              <tr><td><b>Méditerranée (Med ECA — MEPC.361(79))</b></td><td>SOx + PM</td><td><span class="tag t-live">LIVE</span> <b>0,10% depuis 1 mai 2025</b></td></tr>
+              <tr><td><b>Arctique Canadien & Mer de Norvège (MEPC.392(82))</b></td><td>SOx/PM + NOx III</td><td>Entrée en vigueur <b>1 mars 2026</b> • <b>0,10% SOx : 1 mars 2027</b></td></tr>
+              <tr><td><b>Atlantique Nord-Est (MEPC.407(84))</b></td><td>SOx/PM + NOx III</td><td>Adoptée MEPC 84 (avr. 2026) • EIF <b>1 sept. 2027</b> • <b>0,10% SOx : 1 sept. 2028</b> (NOx III contrats ≥1/1/27, quille ≥1/7/27, livraison ≥1/1/31 ; exclut Madère, Açores, Canaries)</td></tr>
+            </tbody>
+          </table></div>
+          <h4>2. Changement de combustible & BDN (Reg. 14 & 18)</h4>
+          <ul>
+            <li>Procédure écrite de <b>Fuel Changeover</b> + journal (volumes par caisse, date, heure, position) ; gradient thermique maîtrisé (<b>≤ 2°C/min</b>).</li>
+            <li><b>BDN :</b> doit inclure le <b>Point d'éclair (Flashpoint)</b> ou déclaration ≥ 70°C (depuis 1 mai 2024). Conservation BDN : <b>3 ans</b> ; Échantillons MARPOL : <b>12 mois</b> min.</li>
+            <li><span class="tag t-live">LIVE 1 AOÛT 2025</span> <b>MEPC.385(81) :</b> BDN pour fuels bas point d'éclair / gaz & exemption des points d'échantillonnage en service pour ces systèmes.</li>
+          </ul>
+          <h4>3. Oxydes d'Azote (NOx — Reg. 13, Moteurs &gt; 130 kW)</h4>
+          <ul>
+            <li><b>Tier I</b> (2000–2010) | <b>Tier II</b> (≥ 2011 global) | <b>Tier III</b> (en NOx ECA, −80%).</li>
+            <li><b>MEPC.385(81) (1 août 2025) :</b> Moteur Tier II admis en remplacement d'un système vapeur.</li>
+            <li><span class="tag t-live">LIVE 1 SEPT 2026</span> <b>MEPC.398(83) :</b> Certification après modification substantielle / recertification Tier (essai admis à 85% charge).</li>
+            <li><b>MEPC.399(83) (SCR 2025) :</b> Spot-check annuel des capteurs NOx à 75% ME / 50% AE.</li>
+            <li><b>MEPC.397(83) (1 mars 2027) & MEPC.408(84) (1 sept. 2027) :</b> Profils opérationnels multiples et déclaration obligatoire des ACD dans le NOx Technical File.</li>
+          </ul>
+          <h4>4. ODS (Reg. 12) & Incinérateur (Reg. 16)</h4>
+          <ul>
+            <li><b>ODS :</b> Rejet délibéré interdit ; HCFC neufs interdits depuis 2020 ; <b>ODS Record Book</b> obligatoire pour systèmes rechargeables.</li>
+            <li><b>Incinération :</b> Chambre ≥ <b>850°C</b>. Interdiction de brûler des <b>Sludges dans les ports/estuaires</b>, ainsi que PCB, métaux lourds, résidus Scrubber et PVC (sauf incinérateur homologué OMI).</li>
+          </ul>
+          <h4>5. Efficacité Énergétique, IMO DCS & CII (Chapitre 4)</h4>
+          <ul>
+            <li><b>EEDI</b> (neufs ≥ 400 GT) & <b>EEXI</b> (existants ≥ 400 GT, ex. EPL/ShaPoLi).</li>
+            <li><b>SEEMP :</b> Part I (≥ 400 GT) ; Part II IMO DCS (≥ 5 000 GT, mis à jour fin 2025 via MEPC.385/395 — accès élargi MEPC.407(84) au 1 sept. 2027) ; Part III CII (note A–E ; <b>D pendant 3 ans</b> ou <b>E pendant 1 an</b> = plan correctif obligatoire).</li>
+            <li><b>Facteurs de réduction CII (Z% — MEPC.400(83)) :</b></li>
+          </ul>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>2023</th><th>2024</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr></thead>
+            <tbody><tr><td>5%</td><td>7%</td><td>9%</td><td>11%</td><td><b>13.625%</b></td><td><b>16.250%</b></td><td><b>18.875%</b></td><td><b>21.500%</b></td></tr></tbody>
+          </table></div>
+          <ul>
+            <li><b>Stratégie OMI GES :</b> Net-Zero d'ici 2050, méthodologie LCA et directives 2026 de mesure des fuites de méthane (CH4) et N2O.</li>
+          </ul>`
+      }
+    ],
+    orbSecTitle: "Codes ORB Part I & Exemples Chef Mécanicien",
+    orbCodes: [
+      { code: "A", desc: "Ballastage ou nettoyage des soutes à combustible." },
+      { code: "B", desc: "Rejet de ballast sale ou d'eaux de nettoyage des soutes." },
+      { code: "C", desc: "Collecte, transfert et élimination des résidus d'hydrocarbures (Sludge) — Inventaire hebdomadaire + Incinération / Débarquement." },
+      { code: "D", desc: "Rejet / transfert / élimination non-automatique des eaux de cale (Bilge)." },
+      { code: "E", desc: "Rejet / transfert / élimination automatique des eaux de cale (Bilge)." },
+      { code: "F", desc: "État du séparateur OWS / alarme 15 ppm (panne et remise en service)." },
+      { code: "G", desc: "Rejet accidentel ou exceptionnel d'hydrocarbures." },
+      { code: "H", desc: "Soutage de combustible (Bunkering) ou d'huile de graissage en vrac." },
+      { code: "I", desc: "Procédures opérationnelles additionnelles (test 15 ppm, scellés/seals, dépotage)." }
+    ],
+    orbExTitle: "Modèles d'écritures ORB Part I (Format OMI)",
+    orbExamples: [
+      { title: "Code C 11 — Inventaire hebdomadaire des Sludges", text: "DD-MMM-YYYY | C | 11.1 Sludge Tank (Cap: 12.0 m3)\n                | 11.2 4.8 m3\n                | 11.3 1.2 m3 collected by manual operation (FO/LO purifiers)" },
+      { title: "Code C 12.1 — Débarquement Sludge à terre (Réception)", text: "DD-MMM-YYYY | C | 12.1 5.0 m3 sludge from Sludge Tank (3.5 m3 retained)\n                |      to Port Reception Facility (Truck / Barge) at Port of [NAME]\n                |      Receipt No: [XXXXX] attached." },
+      { title: "Code C 12.3 — Incinération de Sludge à bord", text: "DD-MMM-YYYY | C | 12.3 0.8 m3 sludge from Waste Oil Tank (2.2 m3 retained)\n                |      burned in Incinerator for 6.5 hours." },
+      { title: "Code D — Rejet d'eaux de cale via OWS 15 ppm", text: "DD-MMM-YYYY | D | 13. 3.5 m3 from Bilge Holding Tank (Cap: 15.0 m3), 1.5 m3 retained\n                | 14. Start: 08:00 UTC (Lat 36°45'N, Long 004°10'E)\n                |     Stop : 11:30 UTC (Lat 36°52'N, Long 004°48'E)\n                | 15.1 Through 15 ppm equipment (OWS) overboard." },
+      { title: "Code F — Panne et réparation du détecteur 15 ppm", text: "DD-MMM-YYYY | F | 19. Time of failure: 09:15 UTC (15 ppm OCM cell fault)\n                | 20. Time operational: 14:00 UTC\n                | 21. Reason: Fouled measuring cell; cleaned & tested OK with fresh water." },
+      { title: "Code H — Soutage (Bunkering VLSFO / LSMGO)", text: "DD-MMM-YYYY | H | 26.1 Port of [NAME]\n                | 26.2 Start: DD-MMM-YYYY 10:00 LT | Stop: DD-MMM-YYYY 14:30 LT\n                | 26.3 120.0 MT LSMGO (S: 0.08% m/m) bunkered:\n                |      80.0 MT to No.1 MGO Tank (Total: 95.0 MT)\n                |      40.0 MT to No.2 MGO Tank (Total: 55.0 MT)" },
+      { title: "Code I — Test OWS / Alarme 15 ppm & Scellé vanne", text: "DD-MMM-YYYY | I | Voluntary operational test of 15 ppm alarm & 3-way valve.\n                |   Tested satisfactory with fresh water & test button. Overboard valve\n                |   locked & sealed with Seal No: [S-12345]." }
+    ],
+    certsTitle: "Certificats, Registres & Durée de Conservation",
+    certsHead: ["Document / Registre", "Ann.", "Navires", "Validité / Conservation"],
+    certs: [
+      ["IOPP Certificate + Form A/B", "I", "≥ 400 GT (Pétroliers ≥ 150)", "Valide 5 ans (visites annuelles/interm.)"],
+      ["Oil Record Book (Part I)", "I", "≥ 400 GT", "Conserver 3 ans après dernière entrée"],
+      ["SOPEP + Contacts", "I", "≥ 400 GT (Pétroliers ≥ 150)", "Permanent (liste contacts maj / 3 mois)"],
+      ["NLS / IBC CoF & CRB", "II", "Chimiquiers", "Certif. 5 ans / CRB conservé 3 ans"],
+      ["ISPP Certificate", "IV", "≥ 400 GT ou > 15 pers.", "Valide 5 ans"],
+      ["Garbage Record Book", "V", "≥ 100 GT ou ≥ 15 pers.", "Conserver 2 ans après dernière entrée"],
+      ["GMP + Placards", "V", "GMP ≥ 100 GT / Placards ≥ 12m", "Permanent et affiché visiblement"],
+      ["IAPP + EIAPP + NOx File", "VI", "≥ 400 GT / Moteurs > 130 kW", "IAPP 5 ans / EIAPP vie du moteur"],
+      ["IEE Cert. + EEDI/EEXI File", "VI", "≥ 400 GT", "Vie du navire (sauf modif. majeure)"],
+      ["SEEMP I/II/III + SoC", "VI", "Part II/III ≥ 5 000 GT", "SoC renouvelée chaque année (avant 31 mai)"],
+      ["BDNs & Échantillons MARPOL", "VI", "≥ 400 GT", "BDN 3 ans / Échantillons ≥ 12 mois"],
+      ["ODS Record Book", "VI", "Systèmes ODS rechargeables", "À bord, tenu à jour à chaque intervention"]
+    ],
+    pscTitle: "Checklist Pré-Inspection PSC (Machine)",
+    pscDone: "complétés",
+    pscReset: "Réinitialiser",
+    pscGroups: [
+      {
+        title: "1. OWS & Détecteur 15 ppm",
+        items: [
+          "Certificat d'étalonnage (Calibration) du 15 ppm valide à bord.",
+          "Test fonctionnel de la vanne 3 voies (Auto-stop) et de l'alarme 15 ppm OK.",
+          "Mémoire interne du 15 ppm cohérente avec les dates/heures de l'ORB Part I.",
+          "Aucune tuyauterie illégale (Magic Pipe), boulons/brides intacts et peints.",
+          "Vanne de décharge à la mer fermée, cadenassée et scellée (numéro noté dans l'ORB)."
+        ]
+      },
+      {
+        title: "2. Oil Record Book (ORB Part I)",
+        items: [
+          "Inventaire hebdomadaire Code C exact et cohérent avec les niveaux réels des caisses Sludge.",
+          "Cohérence entre capacité incinérateur, heures de marche et reçus de débarquement portuaire.",
+          "Chaque opération signée par l'officier responsable et chaque page achevée signée par le Capitaine.",
+          "Déclaration du Pavillon disponible à bord si utilisation d'un registre électronique (ERB)."
+        ]
+      },
+      {
+        title: "3. Conformité ECA (Med ECA 0,10% & Annexe VI)",
+        items: [
+          "BDN des 3 dernières années présents avec mention du Flashpoint (ou déclaration ≥ 70°C).",
+          "Échantillons MARPOL (≥ 12 mois) stockés correctement avec numéros de scellés identiques aux BDN.",
+          "Procédure écrite de Fuel Changeover affichée et Journal de changement complété avant entrée ECA.",
+          "NOx Technical Files complets et cohérents avec les pièces de rechange des moteurs (> 130 kW).",
+          "SEEMP Part I/II/III, SoC DCS/CII annuel et facteur Z% mis à jour disponibles."
+        ]
+      },
+      {
+        title: "4. Ordures (Annexe V), Sewage (Annexe IV) & SOPEP",
+        items: [
+          "Tri correct des ordures dans des bacs codés par couleur + Placards affichés.",
+          "GRB (≥ 100 GT) à jour et concordant avec les reçus portuaires.",
+          "Station STP sans fuite, chlore disponible, vanne bypass mer fermée et scellée au port.",
+          "Armoire SOPEP complète (absorbants, pompe Wilden, barrages) + liste National Contact Points à jour."
+        ]
+      }
+    ],
+    tools: {
+      dischTitle: "Vérificateur Rapide de Rejet en Mer",
+      wasteLbl: "Type de rejet",
+      zoneLbl: "Zone maritime",
+      zones: ["Hors Zone Spéciale", "En Zone Spéciale (ex. Méditerranée, Mer Rouge)"],
+      wastes: [
+        { k: "bilge", l: "Eaux de cale Machine (Bilge — Ann. I)" },
+        { k: "sludge", l: "Résidus huileux / Sludge (Ann. I)" },
+        { k: "plastic", l: "Plastiques / E-waste / Cendres (Ann. V)" },
+        { k: "food_c", l: "Déchets alimentaires broyés ≤ 25mm (Ann. V)" },
+        { k: "food_u", l: "Déchets alimentaires non broyés (Ann. V)" },
+        { k: "sew_stp", l: "Eaux usées via STP homologuée (Ann. IV)" },
+        { k: "sew_raw", l: "Eaux usées non traitées Holding Tank (Ann. IV)" }
+      ],
+      rules: {
+        bilge: [
+          { t: "ok", m: "AUTORISÉ : En route + OWS homologué ≤ 15 ppm sans dilution." },
+          { t: "warn", m: "SOUS CONDITION : En route + OWS ≤ 15 ppm + Alarme et Arrêt Automatique (Reg. 14.7) obligatoires." }
+        ],
+        sludge: [
+          { t: "ban", m: "STRICTEMENT INTERDIT en mer. Uniquement vers réception à terre ou incinérateur en mer (≥ 850°C)." },
+          { t: "ban", m: "STRICTEMENT INTERDIT en mer. Uniquement vers réception à terre ou incinérateur hors port/estuaire." }
+        ],
+        plastic: [
+          { t: "ban", m: "STRICTEMENT INTERDIT partout en mer (Annexe V). Débarquement portuaire obligatoire." },
+          { t: "ban", m: "STRICTEMENT INTERDIT partout en mer (Annexe V). Débarquement portuaire obligatoire." }
+        ],
+        food_c: [
+          { t: "ok", m: "AUTORISÉ : En route et distance ≥ 3 NM de la terre la plus proche." },
+          { t: "warn", m: "SOUS CONDITION : En route, distance ≥ 12 NM, broyés ≤ 25mm et non contaminés." }
+        ],
+        food_u: [
+          { t: "warn", m: "SOUS CONDITION : En route et distance ≥ 12 NM de la terre la plus proche." },
+          { t: "ban", m: "INTERDIT en Zone Spéciale (doivent être broyés ≤ 25mm et rejetés à ≥ 12 NM)." }
+        ],
+        sew_stp: [
+          { t: "ok", m: "AUTORISÉ partout (aucune matière solide flottante ni décoloration de l'eau)." },
+          { t: "warn", m: "AUTORISÉ sauf navires à passagers en Mer Baltique (STP N/P MEPC.227(64) exigée)." }
+        ],
+        sew_raw: [
+          { t: "warn", m: "SOUS CONDITION : Distance > 12 NM, vitesse ≥ 4 nœuds, débit modéré approuvé." },
+          { t: "warn", m: "SOUS CONDITION : > 12 NM, vitesse ≥ 4 nœuds, débit modéré (Interdit aux navires à passagers en Baltique)." }
+        ]
+      },
+      calcTitle: "Calculateur Fuel Changeover (ECA 0,10%)",
+      volLbl: "Volume caisse journalière + circuit (m³)",
+      consLbl: "Consommation horaire (m³/h)",
+      t1Lbl: "Temp. HFO (°C)",
+      t2Lbl: "Temp. LSMGO (°C)",
+      rateLbl: "Gradient max sûr (°C/min)",
+      calcBtn: "Calculer le temps de basculement",
+      calcRes: (flushH, thermMin, totalH) =>
+        `• Temps de rinçage estimé (règle 3.5× vol.) : <b>${flushH} h</b><br>• Rampe thermique min. anti-choc : <b>${thermMin} min</b><br>• <b>Début conseillé avant entrée ECA : ${totalH} heures</b> (+ marge sécurité 2h).`
+    }
+  },
+  en: {
+    subTitle: "73/78 • Offline + Live Sync",
+    searchPh: "Search: 15 ppm, Med ECA, Code C, CII, Red Sea...",
+    nav: { home: "Home", annexes: "Annexes", orb: "ORB", psc: "PSC", tools: "Tools" },
+    noRes: "No matching results found.",
+    copyBtn: "Copy Template",
+    copiedMsg: "✔ Template copied!",
+    home: {
+      heroSub: "Chief Engineer Reference • MARPOL 73/78 (2026–2030)",
+      quickTitle: "Engine Room Quick Access",
+      c1t: "Annexes I – VI", c1s: "Rules, Med ECA, CII & 2026",
+      c2t: "ORB & Certs", c2s: "Codes A–I, samples & retention",
+      c3t: "PSC Checklist", c3s: (pct) => `Engine Room Ready: ${pct}%`,
+      c4t: "Tools & Calc", c4s: "Discharge & ECA Changeover",
+      liveT: "MARPOL & IMO Live Updates",
+      liveS: (n) => n > 0 ? `${n} new update(s) available` : "Auto-syncs whenever Internet connects"
+    },
+    upd: {
+      title: "MARPOL & IMO Live Updates",
+      online: "Online — Auto-sync active",
+      offline: "Offline (reading local cache)",
+      lastSync: "Last sync:",
+      never: "Built-in baseline (2026)",
+      syncBtn: "Sync Now",
+      syncing: "Checking...",
+      markRead: "Mark all read",
+      readMore: "Open full article →",
+      newTag: "NEW",
+      toastNew: (n) => `🔔 ${n} new MARPOL update(s) received!`,
+      toastOk: "✔ MARPOL database is up to date.",
+      toastOff: "Offline mode: connect to Internet to sync.",
+      toastBtn: "View",
+      empty: "No updates cached yet. Connect to the Internet and tap Sync Now."
+    },
+    annexesTitle: "MARPOL 73/78 Convention & Updates (2025–2030)",
+    annexes: [
+      {
+        id: "proto", badge: "PRO", cls: "b-p",
+        title: "Articles, Protocols I & II and ERB",
+        sub: "Incident reporting, 2026 lost containers & Electronic Record Books",
+        html: `
+          <h4>General Framework</h4>
+          <ul>
+            <li><b>Objective:</b> Prevent operational and accidental marine pollution from ships.</li>
+            <li><b>Protocol I (Reporting):</b> Mandatory immediate reporting by the Master of incidents involving harmful substances.</li>
+            <li><span class="tag t-live">LIVE 1 JAN 2026</span> <b>Lost Freight Containers:</b> Protocol I amendment enforcing mandatory immediate reporting of freight containers lost at sea.</li>
+            <li><b>Protocol II:</b> Arbitration procedures between Parties.</li>
+          </ul>
+          <h4>Electronic Record Books (ERB)</h4>
+          <ul>
+            <li>Permitted instead of hard-copy logs (ORB, CRB, GRB, Annex VI logs) provided a written <b>Flag State Declaration</b> is kept on board.</li>
+          </ul>`
+      },
+      {
+        id: "ann1", badge: "ANN I", cls: "b-1",
+        title: "Annex I — Oil Pollution",
+        sub: "15 ppm OWS, Special Areas (Red Sea 2025), Arctic HFO Ban, MEPC 84",
+        html: `
+          <h4>Machinery Space Bilge (Ships ≥ 400 GT)</h4>
+          <ul>
+            <li>Ship proceeding <b>en route</b>.</li>
+            <li>Processed through approved <b>OWS</b> with oil content <b>≤ 15 ppm</b> without dilution.</li>
+            <li><b>Inside Special Areas:</b> 15 ppm alarm + <b>Automatic Stopping Device (Reg. 14.7)</b> mandatory.</li>
+            <li>Oil tankers: not originating from cargo pump-room bilges and not mixed with oil cargo residues.</li>
+          </ul>
+          <h4>Oil Tanker Cargo Area (Reg. 34)</h4>
+          <ul>
+            <li><b>Outside Special Areas:</b> &gt; 50 NM from nearest land, en route, instantaneous rate ≤ 30 L/NM, total quantity ≤ 1/30,000 of cargo, <b>ODME</b> operating.</li>
+            <li><b>Inside Special Areas:</b> <span class="tag t-ban">PROHIBITED</span> Any discharge is strictly banned.</li>
+          </ul>
+          <h4>Special Areas — Annex I</h4>
+          <ul>
+            <li>Mediterranean, Baltic, Black Sea, Gulfs, Antarctic, NW European Waters, Oman Area (Arabian Sea), Southern South African waters.</li>
+            <li><span class="tag t-live">LIVE 1 JAN 2025</span> <b>Red Sea & Gulf of Aden</b> took effect as Special Areas (MEPC.381(80)).</li>
+          </ul>
+          <h4>Arctic HFO Ban & 2026 Updates</h4>
+          <ul>
+            <li><span class="tag t-live">LIVE 1 JUL 2024</span> <b>Arctic HFO Ban (Reg. 43A — MEPC.329(76)):</b> Use and carriage of HFO for fuel prohibited in Arctic waters (limited waivers until 2029 for protected tanks / Flag waivers).</li>
+            <li><span class="tag t-new">MEPC 84 (2026)</span> Draft <b>Reg. 12B</b> approved allowing disposal of oily bilge water via <b>Forced Evaporation</b> as an alternative option.</li>
+          </ul>`
+      },
+      {
+        id: "ann2", badge: "ANN II", cls: "b-2",
+        title: "Annex II — Noxious Liquid Substances (NLS)",
+        sub: "Chemical Tankers: Categories X, Y, Z, OS & Mandatory Prewash",
+        html: `
+          <h4>Bulk Liquid Categories</h4>
+          <ul>
+            <li><b>Category X (Major hazard):</b> Sea discharge prohibited. <b>Mandatory Prewash</b> to shore reception facility until concentration ≤ 0.1%.</li>
+            <li><b>Category Y (Hazard):</b> Limited discharge (&gt; 12 NM, depth ≥ 25 m, speed ≥ 7 kts, below waterline). Prewash mandatory for high-viscosity or solidifying substances.</li>
+            <li><b>Category Z (Minor hazard):</b> &gt; 12 NM, depth ≥ 25 m, speed ≥ 7 kts.</li>
+            <li><b>OS (Other Substances):</b> Exempt from Annex II discharge controls.</li>
+          </ul>
+          <h4>Special Area & Required Documents</h4>
+          <ul>
+            <li><b>Special Area:</b> Antarctic Area (all discharges prohibited).</li>
+            <li><b>Documents:</b> NLS / IBC CoF, P&A Manual, <b>Cargo Record Book (CRB)</b>, <b>SMPEP</b> (≥ 150 GT).</li>
+          </ul>`
+      },
+      {
+        id: "ann3", badge: "ANN III", cls: "b-3",
+        title: "Annex III — Harmful Substances in Packaged Form",
+        sub: "IMDG Code, Marine Pollutants, Plastic Pellets & Amdt 43-26",
+        html: `
+          <ul>
+            <li>Applies to <b>Marine Pollutants</b> carried in packaged form / freight containers (aligned with IMDG Code).</li>
+            <li>Requires proper packing, <b>Marine Pollutant</b> mark (fish & tree symbol), safe stowage, quantity limits, and <b>DG Manifest / Stowage Plan</b>.</li>
+            <li><span class="tag t-new">MEPC.1/Circ.909</span> Recommendations for carriage of <b>Plastic Pellets</b> by sea in freight containers.</li>
+            <li><span class="tag t-new">2027/2028</span> <b>IMDG Code Amdt 43-26 (MSC.587(111)):</b> voluntary application from <b>1 Jan 2027</b>, mandatory <b>1 Jan 2028</b>.</li>
+          </ul>`
+      },
+      {
+        id: "ann4", badge: "ANN IV", cls: "b-4",
+        title: "Annex IV — Sewage",
+        sub: "Approved STP, 3 NM / 12 NM rules, Baltic Sea & BWM.2/Circ.82",
+        html: `
+          <h4>Scope: Ships ≥ 400 GT or &lt; 400 GT certified for &gt; 15 persons</h4>
+          <ul>
+            <li><b>Approved Sewage Treatment Plant (STP):</b> Discharge permitted anywhere (no visible floating solids or discoloration).</li>
+            <li><b>Comminuted & Disinfected Sewage:</b> Distance <b>&gt; 3 NM</b> from nearest land.</li>
+            <li><b>Untreated Sewage (Holding Tank):</b> Distance <b>&gt; 12 NM</b>, en route at speed <b>≥ 4 knots</b>, at an approved moderate rate.</li>
+          </ul>
+          <h4>Special Area & Port Guidance</h4>
+          <ul>
+            <li><b>Baltic Sea:</b> Special Area for <b>passenger ships</b> (discharge prohibited except to reception facility or via N/P removing STP — MEPC.227(64)).</li>
+            <li><span class="tag t-new">BWM.2/Circ.82</span> Guidance on temporary storage of treated sewage / grey water in ballast tanks in ports restricting discharge without reception facilities.</li>
+          </ul>`
+      },
+      {
+        id: "ann5", badge: "ANN V", cls: "b-5",
+        title: "Annex V — Garbage",
+        sub: "Categories A–K, Red Sea 2025, GRB ≥ 100 GT (2024)",
+        html: `
+          <h4>Golden Rule & Key Updates</h4>
+          <ul>
+            <li><span class="tag t-ban">BANNED EVERYWHERE</span> <b>Plastics</b> in all forms, incinerator ashes, cooking oil, domestic & operational wastes, e-waste, and fishing gear.</li>
+            <li><span class="tag t-live">LIVE 1 MAY 2024</span> <b>Garbage Record Book (GRB)</b> threshold lowered to <b>≥ 100 GT</b> (MEPC.360(79)), retained for <b>2 years</b>.</li>
+            <li><span class="tag t-live">LIVE 1 JAN 2025</span> <b>Red Sea</b> entered into effect as an Annex V Special Area (MEPC.382(80)).</li>
+            <li><b>2025 Action Plan (MEPC.404(83)):</b> Addressing marine plastic litter from ships.</li>
+          </ul>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Cat.</th><th>Garbage Type</th><th>Outside Special Areas</th><th>Inside Special Areas</th></tr></thead>
+            <tbody>
+              <tr><td><b>A</b></td><td>Plastics</td><td>Prohibited</td><td>Prohibited</td></tr>
+              <tr><td><b>B</b></td><td>Food wastes</td><td>Comminuted ≤25mm: ≥3 NM<br>Not comminuted: ≥12 NM (En route)</td><td>≥12 NM, comminuted ≤25mm, uncontaminated (En route)</td></tr>
+              <tr><td><b>C</b></td><td>Domestic wastes</td><td>Prohibited</td><td>Prohibited</td></tr>
+              <tr><td><b>D</b></td><td>Cooking oil</td><td>Prohibited</td><td>Prohibited</td></tr>
+              <tr><td><b>E</b></td><td>Incinerator ashes</td><td>Prohibited</td><td>Prohibited</td></tr>
+              <tr><td><b>F</b></td><td>Operational wastes</td><td>Prohibited (except Non-HME deck wash agents)</td><td>Prohibited (except Non-HME deck wash agents)</td></tr>
+              <tr><td><b>G</b></td><td>Animal carcasses</td><td>As far from land as possible (rec. &gt;100 NM)</td><td>Prohibited</td></tr>
+              <tr><td><b>H</b></td><td>Fishing gear</td><td>Prohibited</td><td>Prohibited</td></tr>
+              <tr><td><b>I</b></td><td>E-waste</td><td>Prohibited</td><td>Prohibited</td></tr>
+              <tr><td><b>J</b></td><td>Cargo residues (Non-HME)</td><td>≥12 NM (En route)</td><td>Prohibited (except hold wash water: departure & arrival in SA + no reception + ≥12 NM)</td></tr>
+              <tr><td><b>K</b></td><td>Cargo residues (HME)</td><td>Prohibited</td><td>Prohibited</td></tr>
+            </tbody>
+          </table></div>
+          <p style="font-size:12px;color:var(--muted)"><b>Annex V Special Areas:</b> Mediterranean, Baltic, Black Sea, Red Sea (2025), Gulfs, North Sea, Antarctic, Wider Caribbean.</p>`
+      },
+      {
+        id: "ann6", badge: "ANN VI", cls: "b-6",
+        title: "Annex VI — Air Pollution, ECA, NOx & CII",
+        sub: "Med ECA 0.10%, NE Atlantic 2027/28, NOx 2026, CII 2023–2030",
+        html: `
+          <h4>1. Sulphur (SOx) & ECA Zones (2025–2028 Updates)</h4>
+          <ul>
+            <li><b>Global Cap:</b> <b>≤ 0.50% m/m</b> (carriage ban on non-compliant fuel &gt; 0.50% without EGCS/Scrubber).</li>
+            <li><b>SOx ECA Limit:</b> <b>≤ 0.10% m/m</b> (or approved EGCS).</li>
+          </ul>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>ECA Zone</th><th>Pollutants</th><th>Status & Effective Dates</th></tr></thead>
+            <tbody>
+              <tr><td><b>Baltic / North Sea / North American / US Caribbean</b></td><td>SOx + NOx Tier III</td><td><span class="tag t-live">LIVE</span> In effect</td></tr>
+              <tr><td><b>Mediterranean Sea (Med ECA — MEPC.361(79))</b></td><td>SOx + PM</td><td><span class="tag t-live">LIVE</span> <b>0.10% cap active since 1 May 2025</b></td></tr>
+              <tr><td><b>Canadian Arctic & Norwegian Sea (MEPC.392(82))</b></td><td>SOx/PM + NOx III</td><td>EIF <b>1 Mar 2026</b> • <b>0.10% SOx cap: 1 Mar 2027</b></td></tr>
+              <tr><td><b>North-East Atlantic (MEPC.407(84))</b></td><td>SOx/PM + NOx III</td><td>Adopted MEPC 84 (Apr 2026) • EIF <b>1 Sep 2027</b> • <b>0.10% SOx: 1 Sep 2028</b> (NOx III contracts ≥1/1/27, keel ≥1/7/27, delivery ≥1/1/31; excludes Madeira, Azores, Canaries)</td></tr>
+            </tbody>
+          </table></div>
+          <h4>2. Fuel Changeover & BDN (Reg. 14 & 18)</h4>
+          <ul>
+            <li>Written <b>Fuel Changeover Procedure</b> + logbook (volumes per tank, date, time, position); control thermal gradient (<b>≤ 2°C/min</b>).</li>
+            <li><b>BDN:</b> Must state <b>Flashpoint</b> or declaration ≥ 70°C (since 1 May 2024). Keep BDNs <b>3 years</b>; MARPOL samples <b>≥ 12 months</b>.</li>
+            <li><span class="tag t-live">LIVE 1 AUG 2025</span> <b>MEPC.385(81):</b> BDN provisions for low-flashpoint / gas fuels & exemption from in-use sampling points for those systems.</li>
+          </ul>
+          <h4>3. Nitrogen Oxides (NOx — Reg. 13, Engines &gt; 130 kW)</h4>
+          <ul>
+            <li><b>Tier I</b> (2000–2010) | <b>Tier II</b> (≥ 2011 global) | <b>Tier III</b> (inside NOx ECAs, −80%).</li>
+            <li><b>MEPC.385(81) (1 Aug 2025):</b> Tier II diesel engine permitted when replacing a steam system.</li>
+            <li><span class="tag t-live">LIVE 1 SEP 2026</span> <b>MEPC.398(83):</b> NOx Code amendments for substantial modification / Tier recertification (85% load test allowed).</li>
+            <li><b>MEPC.399(83) (2025 SCR Guidelines):</b> Annual NOx analyzer spot-check at 75% ME / 50% AE load.</li>
+            <li><b>MEPC.397(83) (1 Mar 2027) & MEPC.408(84) (1 Sep 2027):</b> Multiple Engine Operational Profiles & mandatory ACD disclosure in NOx Technical File.</li>
+          </ul>
+          <h4>4. ODS (Reg. 12) & Incineration (Reg. 16)</h4>
+          <ul>
+            <li><b>ODS:</b> Deliberate emissions banned; new HCFC installations banned since 2020; <b>ODS Record Book</b> mandatory for rechargeable systems.</li>
+            <li><b>Incineration:</b> Minimum combustion temp <b>850°C</b>. Burning <b>Sludge in ports/harbors/estuaries prohibited</b>. Banned: PCBs, heavy metals, scrubber residues, PVC (unless IMO type-approved).</li>
+          </ul>
+          <h4>5. Energy Efficiency, IMO DCS & CII (Chapter 4)</h4>
+          <ul>
+            <li><b>EEDI</b> (new ≥ 400 GT) & <b>EEXI</b> (existing ≥ 400 GT, e.g. EPL/ShaPoLi).</li>
+            <li><b>SEEMP:</b> Part I (≥ 400 GT); Part II IMO DCS (≥ 5,000 GT, updated by 31 Dec 2025 via MEPC.385/395 — expanded data access MEPC.407(84) on 1 Sep 2027); Part III CII (Rating A–E; <b>D for 3 consecutive years</b> or <b>E for 1 year</b> requires corrective action plan).</li>
+            <li><b>CII Reduction Factors (Z% — MEPC.400(83)):</b></li>
+          </ul>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>2023</th><th>2024</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr></thead>
+            <tbody><tr><td>5%</td><td>7%</td><td>9%</td><td>11%</td><td><b>13.625%</b></td><td><b>16.250%</b></td><td><b>18.875%</b></td><td><b>21.500%</b></td></tr></tbody>
+          </table></div>
+          <ul>
+            <li><b>IMO GHG Strategy:</b> Net-Zero by/around 2050, LCA framework & 2026 updated guidelines for measuring methane (CH4) slip and N2O emissions.</li>
+          </ul>`
+      }
+    ],
+    orbSecTitle: "ORB Part I Codes & Chief Engineer Examples",
+    orbCodes: [
+      { code: "A", desc: "Ballasting or cleaning of oil fuel tanks." },
+      { code: "B", desc: "Discharge of dirty ballast or cleaning water from oil fuel tanks." },
+      { code: "C", desc: "Collection, transfer and disposal of oil residues (Sludge) — Weekly inventory + Incineration / Shore disposal." },
+      { code: "D", desc: "Non-automatic discharge, transfer or disposal of bilge water." },
+      { code: "E", desc: "Automatic discharge, transfer or disposal of bilge water." },
+      { code: "F", desc: "Condition of OWS / 15 ppm alarm (failure and restoration)." },
+      { code: "G", desc: "Accidental or other exceptional discharge of oil." },
+      { code: "H", desc: "Bunkering of fuel oil or bulk lubricating oil." },
+      { code: "I", desc: "Additional operational procedures and general remarks (15 ppm test, valve seals)." }
+    ],
+    orbExTitle: "Ready-to-Use ORB Part I Entry Templates (IMO Format)",
+    orbExamples: [
+      { title: "Code C 11 — Weekly Sludge Tank Inventory", text: "DD-MMM-YYYY | C | 11.1 Sludge Tank (Cap: 12.0 m3)\n                | 11.2 4.8 m3\n                | 11.3 1.2 m3 collected by manual operation (FO/LO purifiers)" },
+      { title: "Code C 12.1 — Disposal of Sludge to Shore Reception", text: "DD-MMM-YYYY | C | 12.1 5.0 m3 sludge from Sludge Tank (3.5 m3 retained)\n                |      to Port Reception Facility (Truck / Barge) at Port of [NAME]\n                |      Receipt No: [XXXXX] attached." },
+      { title: "Code C 12.3 — Incineration of Sludge Onboard", text: "DD-MMM-YYYY | C | 12.3 0.8 m3 sludge from Waste Oil Tank (2.2 m3 retained)\n                |      burned in Incinerator for 6.5 hours." },
+      { title: "Code D — Bilge Discharge via 15 ppm OWS", text: "DD-MMM-YYYY | D | 13. 3.5 m3 from Bilge Holding Tank (Cap: 15.0 m3), 1.5 m3 retained\n                | 14. Start: 08:00 UTC (Lat 36°45'N, Long 004°10'E)\n                |     Stop : 11:30 UTC (Lat 36°52'N, Long 004°48'E)\n                | 15.1 Through 15 ppm equipment (OWS) overboard." },
+      { title: "Code F — Failure & Repair of 15 ppm Monitor", text: "DD-MMM-YYYY | F | 19. Time of failure: 09:15 UTC (15 ppm OCM cell fault)\n                | 20. Time operational: 14:00 UTC\n                | 21. Reason: Fouled measuring cell; cleaned & tested OK with fresh water." },
+      { title: "Code H — Bunkering (VLSFO / LSMGO)", text: "DD-MMM-YYYY | H | 26.1 Port of [NAME]\n                | 26.2 Start: DD-MMM-YYYY 10:00 LT | Stop: DD-MMM-YYYY 14:30 LT\n                | 26.3 120.0 MT LSMGO (S: 0.08% m/m) bunkered:\n                |      80.0 MT to No.1 MGO Tank (Total: 95.0 MT)\n                |      40.0 MT to No.2 MGO Tank (Total: 55.0 MT)" },
+      { title: "Code I — Operational Test of 15 ppm Alarm & Seal", text: "DD-MMM-YYYY | I | Voluntary operational test of 15 ppm alarm & 3-way valve.\n                |   Tested satisfactory with fresh water & test button. Overboard valve\n                |   locked & sealed with Seal No: [S-12345]." }
+    ],
+    certsTitle: "Certificates, Record Books & Retention Periods",
+    certsHead: ["Document / Record Book", "Ann.", "Applicability", "Validity / Retention"],
+    certs: [
+      ["IOPP Certificate + Form A/B", "I", "≥ 400 GT (Tankers ≥ 150)", "Valid 5 yrs (annual/interm. surveys)"],
+      ["Oil Record Book (Part I)", "I", "≥ 400 GT", "Retain 3 yrs after last entry"],
+      ["SOPEP + Contact List", "I", "≥ 400 GT (Tankers ≥ 150)", "Permanent (contact list updated quarterly)"],
+      ["NLS / IBC CoF & CRB", "II", "Chemical Tankers", "Cert. 5 yrs / CRB retained 3 yrs"],
+      ["ISPP Certificate", "IV", "≥ 400 GT or > 15 persons", "Valid 5 yrs"],
+      ["Garbage Record Book", "V", "≥ 100 GT or ≥ 15 persons", "Retain 2 yrs after last entry"],
+      ["GMP + Placards", "V", "GMP ≥ 100 GT / Placards ≥ 12m", "Permanent & posted prominently"],
+      ["IAPP + EIAPP + NOx File", "VI", "≥ 400 GT / Engines > 130 kW", "IAPP 5 yrs / EIAPP life of engine"],
+      ["IEE Cert. + EEDI/EEXI File", "VI", "≥ 400 GT", "Life of ship (unless major conversion)"],
+      ["SEEMP I/II/III + SoC", "VI", "Part II/III ≥ 5,000 GT", "SoC renewed annually (before 31 May)"],
+      ["BDNs & MARPOL Samples", "VI", "≥ 400 GT", "BDN 3 yrs / Samples ≥ 12 months"],
+      ["ODS Record Book", "VI", "Rechargeable ODS systems", "Onboard, updated on every maintenance"]
+    ],
+    pscTitle: "Pre-PSC Inspection Checklist (Engine Room)",
+    pscDone: "completed",
+    pscReset: "Reset",
+    pscGroups: [
+      {
+        title: "1. OWS & 15 ppm Bilge Alarm",
+        items: [
+          "Valid 15 ppm monitor calibration certificate available on board.",
+          "3-way valve (Auto-stop) and 15 ppm alarm tested satisfactorily with fresh water.",
+          "15 ppm internal memory matches dates and times recorded in ORB Part I.",
+          "No illegal bypasses (Magic Pipes); flange bolts/paint undisturbed.",
+          "Overboard discharge valve closed, locked and sealed (seal number logged in ORB)."
+        ]
+      },
+      {
+        title: "2. Oil Record Book (ORB Part I)",
+        items: [
+          "Weekly Code C sludge inventory accurate and matches actual sounding of sludge tanks.",
+          "Consistency between incinerator capacity, running hours and shore reception receipts.",
+          "Each operation signed by officer in charge and each completed page signed by Master.",
+          "Flag State Declaration available on board if using Electronic Record Books (ERB)."
+        ]
+      },
+      {
+        title: "3. ECA Compliance (Med ECA 0.10% & Annex VI)",
+        items: [
+          "BDNs for last 3 years on board including Flashpoint (or ≥ 70°C declaration).",
+          "MARPOL fuel samples (≥ 12 months) stored safely with seal numbers matching BDNs.",
+          "Written Fuel Changeover Procedure posted and Changeover Log completed before ECA entry.",
+          "NOx Technical Files complete and aligned with spare parts for engines (> 130 kW).",
+          "SEEMP Part I/II/III, annual DCS/CII SoC and updated Z% factors available."
+        ]
+      },
+      {
+        title: "4. Garbage (Annex V), Sewage (Annex IV) & SOPEP",
+        items: [
+          "Proper garbage segregation in color-coded bins + Annex V Placards posted.",
+          "GRB (≥ 100 GT) up to date and matching port reception receipts.",
+          "STP leak-free, chlorine/disinfectant stocked, direct overboard valve closed & sealed in port.",
+          "SOPEP locker fully equipped (absorbents, Wilden pump, booms) + latest National Contact Points."
+        ]
+      }
+    ],
+    tools: {
+      dischTitle: "Quick Sea Discharge Compliance Checker",
+      wasteLbl: "Waste / Effluent Type",
+      zoneLbl: "Sea Area",
+      zones: ["Outside Special Area", "Inside Special Area (e.g. Mediterranean, Red Sea)"],
+      wastes: [
+        { k: "bilge", l: "Machinery Space Bilge (Annex I)" },
+        { k: "sludge", l: "Oil Residues / Sludge (Annex I)" },
+        { k: "plastic", l: "Plastics / E-waste / Ashes (Annex V)" },
+        { k: "food_c", l: "Comminuted Food Waste ≤ 25mm (Annex V)" },
+        { k: "food_u", l: "Non-Comminuted Food Waste (Annex V)" },
+        { k: "sew_stp", l: "Sewage via Approved STP (Annex IV)" },
+        { k: "sew_raw", l: "Untreated Sewage Holding Tank (Annex IV)" }
+      ],
+      rules: {
+        bilge: [
+          { t: "ok", m: "PERMITTED: Ship en route + approved OWS ≤ 15 ppm without dilution." },
+          { t: "warn", m: "CONDITIONAL: En route + OWS ≤ 15 ppm + Alarm & Automatic Stopping Device (Reg. 14.7) mandatory." }
+        ],
+        sludge: [
+          { t: "ban", m: "STRICTLY PROHIBITED at sea. Shore reception facility or onboard incinerator at sea (≥ 850°C) only." },
+          { t: "ban", m: "STRICTLY PROHIBITED at sea. Shore reception facility or incinerator outside ports/estuaries only." }
+        ],
+        plastic: [
+          { t: "ban", m: "STRICTLY PROHIBITED everywhere at sea (Annex V). Dispose to shore reception only." },
+          { t: "ban", m: "STRICTLY PROHIBITED everywhere at sea (Annex V). Dispose to shore reception only." }
+        ],
+        food_c: [
+          { t: "ok", m: "PERMITTED: Ship en route and ≥ 3 NM from nearest land." },
+          { t: "warn", m: "CONDITIONAL: En route, ≥ 12 NM from nearest land, comminuted ≤ 25mm and uncontaminated." }
+        ],
+        food_u: [
+          { t: "warn", m: "CONDITIONAL: Ship en route and ≥ 12 NM from nearest land." },
+          { t: "ban", m: "PROHIBITED inside Special Areas (must be comminuted ≤ 25mm and discharged at ≥ 12 NM)." }
+        ],
+        sew_stp: [
+          { t: "ok", m: "PERMITTED anywhere (no visible floating solids or discoloration of surrounding water)." },
+          { t: "warn", m: "PERMITTED except passenger ships in Baltic Sea (requires N/P removing STP — MEPC.227(64))." }
+        ],
+        sew_raw: [
+          { t: "warn", m: "CONDITIONAL: > 12 NM from land, speed ≥ 4 knots, approved moderate discharge rate." },
+          { t: "warn", m: "CONDITIONAL: > 12 NM, speed ≥ 4 knots, moderate rate (Prohibited for passenger ships in Baltic)." }
+        ]
+      },
+      calcTitle: "ECA Fuel Changeover Calculator (0.10%)",
+      volLbl: "Service Tank + Piping Volume (m³)",
+      consLbl: "Hourly Consumption (m³/h)",
+      t1Lbl: "HFO Temp (°C)",
+      t2Lbl: "LSMGO Temp (°C)",
+      rateLbl: "Max Safe Rate (°C/min)",
+      calcBtn: "Calculate Changeover Time",
+      calcRes: (flushH, thermMin, totalH) =>
+        `• Estimated flushing time (3.5× vol. rule): <b>${flushH} h</b><br>• Min. anti-thermal-shock ramp: <b>${thermMin} min</b><br>• <b>Recommended start before ECA entry: ${totalH} hours</b> (+ 2h safety margin).`
+    }
+  }
+};
+
+let lang = localStorage.getItem("marpol_lang") || "fr";
+let currentTab = "home";
+let searchQuery = "";
+let pscState = JSON.parse(localStorage.getItem("marpol_psc") || "{}");
+let cachedUpdates = JSON.parse(localStorage.getItem("marpol_updates") || "null") || DEFAULT_UPDATES;
+let readIds = JSON.parse(localStorage.getItem("marpol_read_ids") || "[]");
+let lastSyncTime = localStorage.getItem("marpol_last_sync") || "";
+let toastTimer = null;
+
+function showToast(msg, showBtn) {
+  const box = document.getElementById("toastBox");
+  document.getElementById("toastText").textContent = msg;
+  const btn = document.getElementById("toastOpenBtn");
+  btn.textContent = DB[lang].upd.toastBtn;
+  btn.style.display = showBtn ? "inline-block" : "none";
+  box.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove("show"), 5500);
+}
+
+function copyOrb(idx) {
+  const txt = DB[lang].orbExamples[idx].text;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(DB[lang].copiedMsg, false));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast(DB[lang].copiedMsg, false);
+  }
+}
+
+function updateNetStatus() {
+  const on = navigator.onLine;
+  document.getElementById("netDot").className = "net-dot" + (on ? " online" : "");
+  const modDot = document.getElementById("modNetDot");
+  if (modDot) modDot.className = "dot-sm" + (on ? " on" : "");
+  const modTxt = document.getElementById("modNetText");
+  if (modTxt) modTxt.textContent = on ? DB[lang].upd.online : DB[lang].upd.offline;
+}
+
+function getUnreadCount() {
+  return cachedUpdates.filter(item => !readIds.includes(item.id)).length;
+}
+
+function getPscPercent() {
+  let total = 0, done = 0;
+  DB[lang].pscGroups.forEach((g, gi) => g.items.forEach((_, ii) => {
+    total++;
+    if (pscState[gi + "_" + ii]) done++;
+  }));
+  return total ? Math.round((done / total) * 100) : 0;
+}
+
+function updateBadge() {
+  const n = getUnreadCount();
+  const b = document.getElementById("updBadge");
+  b.textContent = n > 99 ? "99+" : n;
+  b.classList.toggle("show", n > 0);
+}
+
+async function fetchRepoUpdates() {
+  const ts = Date.now();
+  const urls = [];
+  if (GITHUB_REPO && !GITHUB_REPO.includes("__GITHUB_REPO__")) {
+    urls.push(`https://raw.githubusercontent.com/${GITHUB_REPO}/main/updates.json?t=${ts}`);
+    urls.push(`https://raw.githubusercontent.com/${GITHUB_REPO}/master/updates.json?t=${ts}`);
+  }
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.items)) return data.items;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+async function syncUpdates(silent = true) {
+  const u = DB[lang].upd;
+  updateNetStatus();
+  if (!navigator.onLine) {
+    if (!silent) showToast(u.toastOff, false);
+    return;
+  }
+  const iconBtn = document.getElementById("syncBtn");
+  const syncNowBtn = document.getElementById("btnSyncNow");
+  iconBtn.classList.add("spinning");
+  if (syncNowBtn) { syncNowBtn.disabled = true; syncNowBtn.textContent = u.syncing; }
+
+  try {
+    const items = await fetchRepoUpdates();
+    if (items && items.length) {
+      const oldIds = new Set(cachedUpdates.map(x => x.id));
+      const newCount = items.filter(x => !oldIds.has(x.id)).length;
+      cachedUpdates = items;
+      lastSyncTime = new Date().toLocaleString(lang === "fr" ? "fr-FR" : "en-GB");
+      localStorage.setItem("marpol_updates", JSON.stringify(cachedUpdates));
+      localStorage.setItem("marpol_last_sync", lastSyncTime);
+      updateBadge();
+      renderUpdatesModal();
+      if (currentTab === "home") render();
+      if (newCount > 0) showToast(u.toastNew(newCount), true);
+      else if (!silent) showToast(u.toastOk, false);
+    } else if (!silent) {
+      showToast(u.toastOk, false);
+    }
+  } finally {
+    iconBtn.classList.remove("spinning");
+    if (syncNowBtn) { syncNowBtn.disabled = false; syncNowBtn.textContent = u.syncBtn; }
+  }
+}
+
+function openUpdatesModal() {
+  document.getElementById("toastBox").classList.remove("show");
+  document.getElementById("updatesModal").classList.add("open");
+  renderUpdatesModal();
+  if (navigator.onLine) syncUpdates(true);
+}
+
+function closeUpdatesModal() {
+  document.getElementById("updatesModal").classList.remove("open");
+}
+
+function markAllRead() {
+  readIds = cachedUpdates.map(i => i.id);
+  localStorage.setItem("marpol_read_ids", JSON.stringify(readIds));
+  updateBadge();
+  renderUpdatesModal();
+  if (currentTab === "home") render();
+}
+
+function markOneRead(id) {
+  if (!readIds.includes(id)) {
+    readIds.push(id);
+    localStorage.setItem("marpol_read_ids", JSON.stringify(readIds));
+    updateBadge();
+    renderUpdatesModal();
+    if (currentTab === "home") render();
+  }
+}
+
+function renderUpdatesModal() {
+  const u = DB[lang].upd;
+  document.getElementById("modTitle").textContent = u.title;
+  document.getElementById("btnMarkRead").textContent = u.markRead;
+  document.getElementById("btnSyncNow").textContent = u.syncBtn;
+  document.getElementById("modLastSync").textContent = `${u.lastSync} ${lastSyncTime || u.never}`;
+  updateNetStatus();
+
+  const list = document.getElementById("updatesList");
+  if (!cachedUpdates.length) {
+    list.innerHTML = `<div class="empty-msg">${u.empty}</div>`;
+    return;
+  }
+  const sorted = [...cachedUpdates].sort((a, b) => (a.lang === lang ? -1 : 1) - (b.lang === lang ? -1 : 1));
+  list.innerHTML = sorted.map(item => {
+    const isUnread = !readIds.includes(item.id);
+    const safeLink = (item.link || "").replace(/"/g, "&quot;");
+    return `
+      <div class="news-card ${isUnread ? "unread" : ""}" onclick="markOneRead('${item.id}')">
+        <div class="news-meta">
+          <span>${isUnread ? `<span class="tag t-new">${u.newTag}</span>` : ""}<b>${item.source || "IMO / MARPOL"}</b> • ${(item.lang || "en").toUpperCase()}</span>
+          <span>${item.date || ""}</span>
+        </div>
+        <div class="news-title">${item.title}</div>
+        ${item.summary ? `<div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">${item.summary}</div>` : ""}
+        ${safeLink ? `<a class="news-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">${u.readMore}</a>` : ""}
+      </div>`;
+  }).join("");
+}
+
+function toggleLang() {
+  lang = lang === "fr" ? "en" : "fr";
+  localStorage.setItem("marpol_lang", lang);
+  updateUI();
+}
+
+function setTab(tab) {
+  currentTab = tab;
+  searchQuery = "";
+  document.getElementById("searchInput").value = "";
+  document.getElementById("clearSearch").style.display = "none";
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + tab).classList.add("active");
+  window.scrollTo(0, 0);
+  render();
+}
+
+function onSearch() {
+  searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
+  document.getElementById("clearSearch").style.display = searchQuery ? "block" : "none";
+  render();
+}
+
+function clearSearch() {
+  document.getElementById("searchInput").value = "";
+  searchQuery = "";
+  document.getElementById("clearSearch").style.display = "none";
+  render();
+}
+
+function toggleCard(el) { el.parentElement.classList.toggle("open"); }
+
+function togglePSC(key) {
+  pscState[key] = !pscState[key];
+  localStorage.setItem("marpol_psc", JSON.stringify(pscState));
+  render();
+}
+
+function resetPSC() {
+  pscState = {};
+  localStorage.setItem("marpol_psc", "{}");
+  render();
+}
+
+function checkDischarge() {
+  const t = DB[lang].tools;
+  const w = document.getElementById("wasteSel").value;
+  const z = parseInt(document.getElementById("zoneSel").value, 10);
+  const r = t.rules[w][z];
+  const cls = r.t === "ok" ? "res-ok" : (r.t === "warn" ? "res-warn" : "res-ban");
+  document.getElementById("dischOut").innerHTML = `<div class="result-box ${cls}">${r.m}</div>`;
+}
+
+function calcECA() {
+  const t = DB[lang].tools;
+  const vol = parseFloat(document.getElementById("ecaVol").value) || 0;
+  const cons = parseFloat(document.getElementById("ecaCons").value) || 0.1;
+  const t1 = parseFloat(document.getElementById("ecaT1").value) || 120;
+  const t2 = parseFloat(document.getElementById("ecaT2").value) || 35;
+  const rate = parseFloat(document.getElementById("ecaRate").value) || 2;
+  const flushH = ((vol * 3.5) / cons).toFixed(1);
+  const thermMin = Math.ceil(Math.abs(t1 - t2) / Math.max(rate, 0.5));
+  const totalH = (parseFloat(flushH) + thermMin / 60).toFixed(1);
+  document.getElementById("ecaOut").innerHTML =
+    `<div class="result-box res-info">${t.calcRes(flushH, thermMin, totalH)}</div>`;
+}
+
+function updateUI() {
+  const d = DB[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("l-fr").className = lang === "fr" ? "active" : "";
+  document.getElementById("l-en").className = lang === "en" ? "active" : "";
+  document.getElementById("subTitle").textContent = d.subTitle;
+  document.getElementById("searchInput").placeholder = d.searchPh;
+  document.getElementById("nav-home").textContent = d.nav.home;
+  document.getElementById("nav-annexes").textContent = d.nav.annexes;
+  document.getElementById("nav-orb").textContent = d.nav.orb;
+  document.getElementById("nav-psc").textContent = d.nav.psc;
+  document.getElementById("nav-tools").textContent = d.nav.tools;
+  updateNetStatus();
+  updateBadge();
+  renderUpdatesModal();
+  render();
+}
+
+function render() {
+  const d = DB[lang];
+  const app = document.getElementById("app");
+  const q = searchQuery;
+
+  if (q) {
+    let out = "";
+    d.annexes.forEach(a => {
+      const hay = (a.title + " " + a.sub + " " + a.html).toLowerCase();
+      if (hay.includes(q)) {
+        out += `<div class="card open"><div class="card-head" onclick="toggleCard(this)"><div class="card-head-left"><span class="badge ${a.cls}">${a.badge}</span><div><div class="card-title">${a.title}</div><div class="card-sub">${a.sub}</div></div></div><span class="chev">▾</span></div><div class="card-body">${a.html}</div></div>`;
+      }
+    });
+    const mCodes = d.orbCodes.filter(c => (c.code + " " + c.desc).toLowerCase().includes(q));
+    if (mCodes.length) {
+      out += `<div class="section-title">${d.orbSecTitle}</div><div class="card open"><div class="card-body" style="display:block;border:none;padding-top:10px">` +
+        mCodes.map(c => `<p style="margin-bottom:6px"><b>Code ${c.code} :</b> ${c.desc}</p>`).join("") + `</div></div>`;
+    }
+    const mCerts = d.certs.filter(r => r.join(" ").toLowerCase().includes(q));
+    if (mCerts.length) {
+      out += `<div class="section-title">${d.certsTitle}</div><div class="tbl-wrap"><table><thead><tr>${d.certsHead.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>` +
+        mCerts.map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`;
+    }
+    app.innerHTML = out || `<div class="empty-msg">${d.noRes}</div>`;
+    return;
+  }
+
+  if (currentTab === "home") {
+    const h = d.home;
+    const pscPct = getPscPercent();
+    const unread = getUnreadCount();
+    app.innerHTML = `
+      <div class="home-hero">
+        <div class="hero-img-box" id="heroImgBox">
+          <img src="${HOME_IMG}" alt="MV TITTERI" onerror="document.getElementById('heroImgBox').style.display='none'">
+          <div class="hero-grad"></div>
+          <span class="hero-pill">MV TITTERI • CNAN MED</span>
+        </div>
+        <div class="hero-caption">
+          <h2>MARPOL PRO <span>(MADJID)</span></h2>
+          <p>${h.heroSub}</p>
+        </div>
+      </div>
+
+      <div class="section-title">${h.quickTitle}</div>
+      <div class="dash-grid">
+        <button class="dash-card" onclick="setTab('annexes')">
+          <div class="dash-ico di-1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3>${h.c1t}</h3>
+          <p>${h.c1s}</p>
+        </button>
+
+        <button class="dash-card" onclick="setTab('orb')">
+          <div class="dash-ico di-2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>${h.c2t}</h3>
+          <p>${h.c2s}</p>
+        </button>
+
+        <button class="dash-card" onclick="setTab('psc')">
+          <div class="dash-ico di-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>${h.c3t}</h3>
+          <p>${h.c3s(pscPct)}</p>
+        </button>
+
+        <button class="dash-card" onclick="setTab('tools')">
+          <div class="dash-ico di-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="14" x2="16" y2="14"/></svg>
+          </div>
+          <h3>${h.c4t}</h3>
+          <p>${h.c4s}</p>
+        </button>
+      </div>
+
+      <button class="dash-live-btn" onclick="openUpdatesModal()">
+        <div class="dash-live-left">
+          <div class="dash-ico" style="background:var(--accent);margin-bottom:0">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <div>
+            <b>${h.liveT}</b>
+            <small>${h.liveS(unread)}</small>
+          </div>
+        </div>
+        <span style="font-size:18px;color:var(--accent);font-weight:800">›</span>
+      </button>`;
+  }
+  else if (currentTab === "annexes") {
+    app.innerHTML = `<div class="section-title">${d.annexesTitle}</div>` +
+      d.annexes.map((a, i) => `
+        <div class="card ${i === 1 ? 'open' : ''}">
+          <div class="card-head" onclick="toggleCard(this)">
+            <div class="card-head-left">
+              <span class="badge ${a.cls}">${a.badge}</span>
+              <div><div class="card-title">${a.title}</div><div class="card-sub">${a.sub}</div></div>
+            </div>
+            <span class="chev">▾</span>
+          </div>
+          <div class="card-body">${a.html}</div>
+        </div>`).join("");
+  }
+  else if (currentTab === "orb") {
+    let html = `<div class="section-title">${d.orbSecTitle}</div><div class="card open"><div class="card-body" style="display:block;border:none;padding-top:10px">`;
+    html += d.orbCodes.map(c => `<p style="margin-bottom:6px"><span class="badge b-1" style="min-width:26px;margin-right:6px">${c.code}</span>${c.desc}</p>`).join("");
+    html += `</div></div><div class="section-title">${d.orbExTitle}</div>`;
+    html += d.orbExamples.map((ex, idx) => `
+      <div class="card">
+        <div class="card-head" onclick="toggleCard(this)">
+          <div class="card-title" style="font-size:14px">${ex.title}</div>
+          <span class="chev">▾</span>
+        </div>
+        <div class="card-body">
+          <div class="orb-box">${ex.text}</div>
+          <button class="copy-btn" onclick="copyOrb(${idx})">${d.copyBtn}</button>
+        </div>
+      </div>`).join("");
+    html += `<div class="section-title">${d.certsTitle}</div><div class="tbl-wrap"><table><thead><tr>${d.certsHead.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>` +
+      d.certs.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("") + `</tbody></table></div>`;
+    app.innerHTML = html;
+  }
+  else if (currentTab === "psc") {
+    let total = 0, done = 0;
+    d.pscGroups.forEach((g, gi) => g.items.forEach((_, ii) => { total++; if (pscState[gi + "_" + ii]) done++; }));
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    let html = `
+      <div class="psc-bar-card">
+        <div class="psc-top">
+          <div><b>${d.pscTitle}</b><div style="font-size:12px;color:var(--muted)">${done} / ${total} ${d.pscDone} (${pct}%)</div></div>
+          <button class="btn-sm" onclick="resetPSC()">${d.pscReset}</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    d.pscGroups.forEach((g, gi) => {
+      html += `<div class="card open"><div class="card-head" onclick="toggleCard(this)"><div class="card-title">${g.title}</div><span class="chev">▾</span></div><div class="card-body" style="padding:0">`;
+      g.items.forEach((item, ii) => {
+        const k = gi + "_" + ii;
+        const checked = !!pscState[k];
+        html += `<label class="chk-item ${checked ? 'done' : ''}"><input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePSC('${k}')"><span>${item}</span></label>`;
+      });
+      html += `</div></div>`;
+    });
+    app.innerHTML = html;
+  }
+  else if (currentTab === "tools") {
+    const t = d.tools;
+    app.innerHTML = `
+      <div class="section-title">${t.dischTitle}</div>
+      <div class="form-card">
+        <div class="form-group">
+          <label>${t.wasteLbl}</label>
+          <select id="wasteSel" onchange="checkDischarge()">${t.wastes.map(w=>`<option value="${w.k}">${w.l}</option>`).join("")}</select>
+        </div>
+        <div class="form-group">
+          <label>${t.zoneLbl}</label>
+          <select id="zoneSel" onchange="checkDischarge()"><option value="0">${t.zones[0]}</option><option value="1">${t.zones[1]}</option></select>
+        </div>
+        <div id="dischOut"></div>
+      </div>
+
+      <div class="section-title">${t.calcTitle}</div>
+      <div class="form-card">
+        <div class="grid-2">
+          <div class="form-group"><label>${t.volLbl}</label><input type="number" id="ecaVol" value="10" step="0.5"></div>
+          <div class="form-group"><label>${t.consLbl}</label><input type="number" id="ecaCons" value="1.5" step="0.1"></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label>${t.t1Lbl}</label><input type="number" id="ecaT1" value="125"></div>
+          <div class="form-group"><label>${t.t2Lbl}</label><input type="number" id="ecaT2" value="35"></div>
+        </div>
+        <div class="form-group"><label>${t.rateLbl}</label><input type="number" id="ecaRate" value="2" step="0.5"></div>
+        <button class="btn-primary" onclick="calcECA()">${t.calcBtn}</button>
+        <div id="ecaOut"></div>
+      </div>`;
+    checkDischarge();
+  }
+}
+
+window.addEventListener("online", () => {
+  updateNetStatus();
+  syncUpdates(true);
+});
+window.addEventListener("offline", updateNetStatus);
+
+updateUI();
+if (navigator.onLine) {
+  setTimeout(() => syncUpdates(true), 1400);
+}
+
+setTimeout(() => {
+  const sp = document.getElementById("splashScreen");
+  if (sp) { sp.classList.add("hide"); setTimeout(() => sp.remove(), 600); }
+}, 1800);
+</script>
+</body>
+</html>
