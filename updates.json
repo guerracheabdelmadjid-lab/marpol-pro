@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T07:33:34.675Z",
+  "updatedAt": "2026-12-12T07:16:16.809Z",
   "items": [
     {
       "id": "718b11bf11ce",
@@ -66,14 +66,6 @@
       "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaE43YkxKZFJqdVRLWXZkbXBKRUtfeVhmSW1yVXhIbzYtTFUwQW9Ba2cwSUVlM1hRQ3pVXzJaM2g5ank0cFNJUGpqOEo1ZmY1WW40clFyUFBqV3dLMDEtNFM0Y29UX2ozTi1tcEZGWUp1XzBDbTFMRDBlQXIxa3lBT0J3NnlscC11WGdlU2N2TW1QVmROLUprZXVGckxsaUhJRjNyMDdpemM4aFYxOHJiOHlWSVNLYS1rbk9jTHB2ZzZDdXM?oc=5"
     },
     {
-      "id": "258db4235ab1",
-      "lang": "en",
-      "title": "IMO MEPC 85: What’s on the agenda? - safety4sea",
-      "source": "safety4sea",
-      "date": "2026-11-17",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1QWHV6TkZGNi1pZ244ZVVkc3pPNUE5RmM4NVF3QVZhQ3RnRDNkZ0VkQXhlTGFORF9Zd0NibE5GdFNrUV9nNHBpZkVhQTlXTDRxNVplMVdTWDJXajJBcTU0OWdWbzBjQQ?oc=5"
-    },
-    {
       "id": "f1693f2e62af",
       "lang": "fr",
       "title": "Pollution maritime : La Côte d’Ivoire accélère l’opérationnalisation de 3 annexes de la convention Marpol - FratMat",
@@ -112,6 +104,14 @@
       "source": "Manifold Times",
       "date": "2026-07-14",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUG0zSlJ5dU1VdVluaGlZSVl6RF8ySi1neHZOYWNfWkJRYnFvRjQ1QjJSVWM3TzNlRG1sRWhtdjNHcVE2aUJkbzB2NVQ0RXR1OTFNRGdGQXBaNHJZSnJYZ0RkdkFIOW5WdVFCUTRrVHRBbUdKSE9XeEVkTHhLeGdmbE5NVDRMY2hrQmY2am4xSVlvNVlreXVpa3hvM1NjYTd0NXA5dXBB?oc=5"
+    },
+    {
+      "id": "78ea391f761c",
+      "lang": "en",
+      "title": "IMO progresses work on ship emissions, pollution and ocean protection - International Maritime Organization",
+      "source": "International Maritime Organization",
+      "date": "2026-05-01",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNaXd2YnVZNnVXNFJxNngzOVNGUnZWaFNMSm51MnRUcWJVaVJxY1Awd2RzaTBhWHF2VmFOX0xmVUprMjJ1OHhpWlU0X1lFTU9PZXFFdjZYenVrbU5YdVkzVEw0M3E1STYwcHVRWU5XdmZwQWRUZ3VqUGtrbTdSeHBhWEdWV2ZXMnA0UUJNYURRLXpxV1hjMGZ5SGg2bU5uVkJyNGJlVUlEeVdacXZCbDcyVURCUEw2eFBXaGZkaE1sMFJMZ2hQZU16WA?oc=5"
     },
     {
       "id": "a4b9cb95600e",
@@ -162,20 +162,20 @@
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWTNtTEVzVkxSTjVMZ2RsamoxWUR4T093ZXl0UjVXWWhZR2R5R2dUSXZNbEZlT0cySGc2bkFYVmY2MGFIVHJfQlVWX3hTQ2MtbFRSSEkxVzVqdkFLN21uUWduLXVVQ2VUVU9qb3Vlek9obGZJX0RVcHpZWDFFUHctNlFGUkZOQTVncnd6eC1MelhISDFHWER6LWhaN0x2XzVQMUU4YV9aS3dSRkl5djdN?oc=5"
     },
     {
+      "id": "a5822d7b090e",
+      "lang": "fr",
+      "title": "L'OMI approuve la réglementation \"net-zero\" pour le transport maritime mondial - International Maritime Organization",
+      "source": "International Maritime Organization",
+      "date": "2025-04-11",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNGtwcXI0c2t2Q19YMV84U00tUGlrMFhuSlBtSC0yaE5vVXZ6clNBa25tODdtU2R0c01MSWNHbnp4TFN4WndBRDBhQVpSNEQwWlAwQnpSbkdZTl9zQkdyVXJRZGpyU0JtZkFSQVhOUlFnUDdsVGFvTVVvN081MnN4dE9wamoyVjZxMHRtTE5SYl81cFc5ZHVtaw?oc=5"
+    },
+    {
       "id": "0a1e77a8531d",
       "lang": "fr",
       "title": "50 ans de protection de l'environnement marin - International Maritime Organization",
       "source": "International Maritime Organization",
       "date": "2023-11-02",
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNWUxmOWRiMlBQdVhzYTR2QWY1dDhSQ21Xbjc3WHBhMUNReFp2QjZwamtYa0NaaGtwTGQ3ZktveFYtS25mTDk5QUdpQ09YRXlQUGtuRUwzZlI3M0Zwb0RsaGFoY3g4cVppR1FoTmkyN2RBTVEzVUdNZkFGb2szSFlES1Y5SUg3dw?oc=5"
-    },
-    {
-      "id": "bb45df2722bc",
-      "lang": "fr",
-      "title": "Adoption d'une zone de contrôle des émissions de soufre en Méditerranée - Atmo France",
-      "source": "Atmo France",
-      "date": "2023-01-05",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNRUVlRlh2aGtnYUpoOHZBSk9xVDU1WUtrbFo4YjNGWW5pSjJFWlFJZWpTOVhjNWxlX1NIQzJIWjhkTXpLQ1BoN0J5Qm1QR2tPOWxjRVd0XzJKU1NlSkVfYjlyQm9Tc0ZTVHc4cUlwZElPY202QTZiUTduemdHY2NLWlRKQkNMX0d0VWd6QU4zZGZvTlJDYjViWkFKekJxTS13dUhSa21XbnZNNkFo?oc=5"
     },
     {
       "id": "cad4f6d39b4a",
