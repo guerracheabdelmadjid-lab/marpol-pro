@@ -1,6 +1,14 @@
 {
-  "updatedAt": "2026-12-22T06:48:45.123Z",
+  "updatedAt": "2026-12-23T13:07:26.333Z",
   "items": [
+    {
+      "id": "74ebf86595bd",
+      "lang": "en",
+      "title": "Algeria moves to accede to MARPOL Annex VI - safety4sea",
+      "source": "safety4sea",
+      "date": "2026-12-22",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBRbktObUVZOWpPdy1NX1JxQ3lfOThlVFFrMGZubXIwTEd5YTllRUlsdGNoUHhaNzVaNmJXVUtkRG5qNzNiWkJuQjJJVUJsZWNtaFQ0Wk1WazNDd295cVI1Nmc3dkItU01SVVVLRDFHQ2pqR2ti?oc=5"
+    },
     {
       "id": "04cec21089b5",
       "lang": "en",
@@ -42,12 +50,28 @@
       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQXpNOHZoX3pnV1VQeDV4QVItM2tlQUxBYjBya3NQM1h6YWZoaktQZFVCa1Z5TV9XbGRIX2RKSm9BV3VlX1pLaTVUcXpWenZqQkFNOEptZm52X0s1QzZCcmVSSTZXaUNwQ2JZYWRLYVNsVDE0UjBjUl84VVRLTDItMm1UWlRKWDNMZFVtU2V3Ui1wYmZYX25lWEdHcFBUREM3VWk0b0wtUWtrVUp4R2tiR0swdVMzNkZIYWh6SjhvYWd3Um1ZWEJiYXdEcHBSdw?oc=5"
     },
     {
+      "id": "dd0e85069454",
+      "lang": "en",
+      "title": "No Net-Zero Framework Vote This Week as IMO Extends MEPC 85 Into Friday - Ship & Bunker",
+      "source": "Ship & Bunker",
+      "date": "2026-11-30",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNX3BuWmllX1dOR2tLMHBiSVpma3c1N1hkQVU3TWpHWDFlWEpxaDFvUkpxcVpGaXJ6OG15SUwycENUSnBDQ3RPbnFuNDQwVXNYSndEWThBRGZvYkgyWC1BaElMSXJJVFU2ZVlObFJPWkpBUUtBSWstYVJNOXdQaWtUWjlLS1lYeDY3Y0xmUnhDZzRPRkliY3BlUGpoSnB4ZUpBM1BqcEhyS1pRakRkQS1QdkJEdnNidw?oc=5"
+    },
+    {
       "id": "a88eb6564a25",
       "lang": "fr",
       "title": "Navires pollueurs : l’Algérie va renforcer les contrôles - L'Algérie Aujourd'hui",
       "source": "L'Algérie Aujourd'hui",
       "date": "2026-11-30",
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUDVZRXVrTlpDSTFMYTdOOUFvUTBSSG0zUXl2R2JpcmJWNTlnR05UTkNDQWVkZ0ZEZHZfTE9Eelp2RWlfUTYyY2h6ODY5eVNtazVuMzgzQjR4NUtseVJRaWJhQlhSSkFfcEVDWmo4RVdBY0c4S19xckFrTTU4WnVLR0FRdW1JUUloQ21tRQ?oc=5"
+    },
+    {
+      "id": "86dc8b3a239e",
+      "lang": "fr",
+      "title": "Décret présidentiel : ce que l’Algérie vient d’adopter pour encadrer l’activité des navires - Algerie360",
+      "source": "Algerie360",
+      "date": "2026-11-29",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE16SXNMWkJudGVPa1JMRkV0bzNzTkVmSzB0OEFUZjF0YUJxMVE2blVSVmdGb0xLQWlkWFBveVJWc3VkXzFvWmJUSWVMaWlRZzFFOVl1aXNoUTBRc2tyYms3X3dsdmlPZnNjanJBenNCVG9QUXNYODRaR0xCV1o?oc=5"
     },
     {
       "id": "258db4235ab1",
@@ -66,28 +90,12 @@
       "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNb2JmRTBXdzRabTB2V0hOcmdXODFtT0pyUkUyTXZZVG9ka012NHN3V3FuUzNmNHNXSnhOU1N0b0F2SVR5UXRjYlBJMEFsaFBKbFlDdkIwSWR6Sy0zb2t3VzZpOEUtanc3S3I2WnBYZ2gyOVBWOUd6NXROeEVQZkxWVnF0QVZwQzRlUGZ4aDhhMHBNVDRkYmVSdm93YTVzLXI3RXVVUG9CRzkyaDRCQmpOMVRGbExVWW5Od2ZiTW5TWUV6RUJpZUowSWFDbTlsVmkyZ2x1ZWRIaHprZDhucUlnMDZhV3g2UQ?oc=5"
     },
     {
-      "id": "febeaac3f655",
-      "lang": "en",
-      "title": "IMO's MEPC Meeting Votes to Delay Adoption of Net-Zero Framework - Ship & Bunker",
-      "source": "Ship & Bunker",
-      "date": "2026-10-01",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMzRrbkhHNXBjQjREeVVoQm1WT1llendkejU1eWlSa2hCMzVIQnhSMlNLM1ZiUVgwakl4SXJ2WDBLaHhYXzIyV2cxeEpmZDljOTh5WmZaNnV0RDkwam5vNmozeXlycUwtUDNPVWlfV1duanZSODZfbWJUdGdVZVVIeDhtd2Ria0h4aXJVdlhIX3BYVjQ5M1R2dmJsaFZVODVETEZjUlQwTkVRUnBjVTN4a2hJNnl3QVc4ZUE1bU9KMk9NWFg5?oc=5"
-    },
-    {
       "id": "be03623c9245",
       "lang": "en",
       "title": "MARPOL Annex VI: A Maritime Opportunity Mexico Can’t Ignore - Mexico Business News",
       "source": "Mexico Business News",
       "date": "2026-09-03",
       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNQm84eUxqSTYxNFljcDRGa2pHdFBXRjdsZDZtWFh3eWhmNlV1N2d5ZmRCRXdYeC1vOHJIajJoM1AtUTUzUGIxVmVmWTE5YVRzdVhuRDJKMUlHQ0FacFBsaWU3anVQUm1oZmYyR0xwY1lVdmhCWjVxSHg0VmdaZ0xjR3l1b2pWQ3dGUHZ0MEJwOC1VNG5OY3VhNzA1Zw?oc=5"
-    },
-    {
-      "id": "6f2f367c36db",
-      "lang": "en",
-      "title": "Bahrain joins major maritime convention MARPOL - TradeArabia",
-      "source": "TradeArabia",
-      "date": "2026-08-01",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQb1Y4TUdmTzJ3UTV5UUV4RlhfeVFxRmYwR19jRGszNEhhOGVlS1JKLVBfUUQzeldia3Bnb0Z0SkJfck5ERlVkSkJnNzd5MlRkMHZoOHN0RFQ4NGJ6NFlmTmVfOWlzd1lHY2xhZkZ4dW9QLUc2R2tJemM1U1l5dmJNcHRoV1dGYzZCZmV4ckFHaw?oc=5"
     },
     {
       "id": "44c946b4298c",
@@ -130,22 +138,6 @@
       "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTktIV00wTFFVcVdvZVlhU25Odkl0SlZuSkV0YVg0ams2VFBKWGl2cmM4dHBkVFJrakgtYUt3OW91QjJHSzhzaVlfWEhMczdmNnFiU0htZnVSMFJhNFU5SEpmRTd4NGZxQ01qSGZjSUp5VDNQYm9zWDRmZWNLWElXMC0tMGtBVXZSYXZIdFcxbzg1WElhZWViNzNveTViMVkxWmpjWXpyRFRqdW1MZEFEN1VoTllucklLSVM5bi0tXzdyRVZrV29fOQ?oc=5"
     },
     {
-      "id": "a5762258f806",
-      "lang": "fr",
-      "title": "À l’Organisation maritime internationale, le vote « net-zéro », repoussé d’un an - Ouest-France",
-      "source": "Ouest-France",
-      "date": "2026-02-12",
-      "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQOVpXOVZNWmVrb3ZHRlVfOW5TV1ktZ1dBTkFCeHY2UGpQRTBaUjFyM1lmblhJRC00UlZtX210ZWR2bUQwMi1zS2JBRU84RVlPa2NXdm9Ba1hTeG5vUjBNSk93cmRacWxJZ3lqd2VUZEJNNmFOMTczSjF0Y3lqaDlGTDI1RzMxcUFKSGFaV1REeXl5NWFneVpjNnMwOUQtN1lZdVlzNy05RWMyaEJJbzFTY2pDWFUxLVpfT1NNMTJXbGFHNmY1UlN0WTZKSnhVaHo5TVRCUzZIanJjM2ttaGUtZ0YtQkQxbnJ5NnRzMGdzUVZrZkNheUNtb1I4N1F6SWRhZ0pOUS1EWQ?oc=5"
-    },
-    {
-      "id": "248818ac0495",
-      "lang": "fr",
-      "title": "OMI : tous les textes et amendements entrés en vigueur au 1er janvier 2026 - Mer et Marine",
-      "source": "Mer et Marine",
-      "date": "2026-01-13",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdzdOZkJMZXZjNHRzYWUwVUUzenN1elYtSVJzeWNaeDZPUGlYQnlEeXdvNjF5T2ZKTkVKaGk3UW1DQU92bjAyN1F1cTNjOElidU41ZXJQUUljZGJOSUpSWml6OFdGa200UVJHVThvTlVpZlJ3S2RYTmJRNnhqb20yWWdrZEZzSFRFT0dMOHdYODd2NUM3b3FYM1FoQlF2bEF5MDhNbXVVOHFkSDBVMzZzbWdmMmJMVW5JQUszbg?oc=5"
-    },
-    {
       "id": "9fb1df50c7f3",
       "lang": "fr",
       "title": "Emissions de gaz à effet de serre des navires : l'OMI a fixé le cadre règlementaire - Mer et Marine",
@@ -176,6 +168,14 @@
       "source": "International Maritime Organization",
       "date": "2023-11-02",
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNWUxmOWRiMlBQdVhzYTR2QWY1dDhSQ21Xbjc3WHBhMUNReFp2QjZwamtYa0NaaGtwTGQ3ZktveFYtS25mTDk5QUdpQ09YRXlQUGtuRUwzZlI3M0Zwb0RsaGFoY3g4cVppR1FoTmkyN2RBTVEzVUdNZkFGb2szSFlES1Y5SUg3dw?oc=5"
+    },
+    {
+      "id": "723f0effb25c",
+      "lang": "fr",
+      "title": "Entrée en vigueur des règles relatives à l'intensité carbonique des navires et au système d'évaluation - International Maritime Organization",
+      "source": "International Maritime Organization",
+      "date": "2022-11-01",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQTGpobUIyLVlMaXBjZzNDY1dkV0hjYlUyaXhGV3o1N2VVQ3FjeHdwM0NKVGtMTlU1UV9GMVhmWFFkSi1EdlZOb3JfLUlSWkRFdjFZSU5hLWZsc01qQWx2X1ZMOUNQTXhZMWkwMkxoWWgxd0dlM0lwODlER1d0QUFKc19vNmRJVHVnOHBLZHZqN1ZVU29o?oc=5"
     },
     {
       "id": "cad4f6d39b4a",
